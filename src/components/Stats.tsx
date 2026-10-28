@@ -7,7 +7,7 @@ export default function Stats() {
   const { t } = useLocale();
 
   const stats = [
-    { end: 5, suffix: "+", label: t.stats.years },
+    { end: 6, suffix: "+", label: t.stats.years },
     { end: 5, suffix: "+", label: t.stats.projects },
     { end: 25, suffix: "+", label: t.stats.technologies },
     { end: 3, suffix: "", label: t.stats.companies },
