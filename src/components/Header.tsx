@@ -1,152 +1,146 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Globe } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { personalInfo } from "@/data/resume";
 import { useLocale } from "@/i18n/LocaleProvider";
+import RingMark from "@/components/RingMark";
+import { useTheme } from "@/components/ThemeProvider";
+
+const sections = ["experience", "projects", "skills", "education", "contact"] as const;
+
+type SectionId = (typeof sections)[number];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [active, setActive] = useState("hero");
   const { theme, toggle } = useTheme();
   const { locale, t, toggleLocale } = useLocale();
-
-  const navLinks = [
-    { label: t.nav.home, href: "#hero", id: "hero" },
-    { label: t.nav.about, href: "#about", id: "about" },
-    { label: t.nav.skills, href: "#skills", id: "skills" },
-    { label: t.nav.projects, href: "#projects", id: "projects" },
-    { label: t.nav.experience, href: "#experience", id: "experience" },
-    { label: t.nav.contact, href: "#contact", id: "contact" },
-  ];
+  const [current, setCurrent] = useState<SectionId | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Scroll-spy: highlight the section currently in view
-  useEffect(() => {
-    const ids = ["hero", "about", "skills", "projects", "experience", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
+        for (const { isIntersecting, target } of entries) {
+          const id = target.id as SectionId;
+          if (isIntersecting) setCurrent(id);
+          else setCurrent((previous) => (previous === id ? null : previous));
+        }
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-40% 0px -60% 0px" },
     );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+    sections.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
     });
     return () => observer.disconnect();
   }, []);
 
+  const closeMenu = () => menuRef.current?.hidePopover();
+  const themeLabel = theme === "dark" ? t.theme.light : t.theme.dark;
+  const ThemeIcon = theme === "dark" ? Sun : Moon;
+  const iconButton =
+    "size-11 shrink-0 cursor-pointer place-items-center rounded-full font-bold hover:bg-card";
+
   return (
-    <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-hairline bg-background/80 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-50 bg-background print:hidden">
+      <title>{t.pageTitle}</title>
+      <a
+        href="#main"
+        className="absolute top-3 left-4 z-10 -translate-y-20 rounded-full bg-foreground px-5 py-3 font-bold text-background outline-foreground focus:translate-y-0"
+      >
+        {t.skipToContent}
+      </a>
+
+      <div className="mx-auto flex h-18 max-w-[119rem] items-center px-4 sm:px-6 lg:px-12">
         <a
           href="#hero"
-          className="cursor-pointer font-mono text-base font-semibold tracking-tight text-foreground"
+          className="mr-auto flex min-h-11 min-w-11 items-center gap-3 font-bold whitespace-nowrap"
         >
-          SA<span className="text-accent">_</span>
+          <RingMark className="h-6 shrink-0 text-accent" />
+          <span className="trim-label max-[23.4rem]:sr-only md:max-lg:sr-only">{personalInfo.name}</span>
         </a>
 
-        {/* Desktop nav */}
-        <ul className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
+        <nav aria-label={t.nav.label}>
+          <ul className="flex items-center">
+            {sections.map((id) => {
+              const isContact = id === "contact";
+              return (
+                <li key={id} className={isContact ? "mx-2 lg:ml-3" : "hidden md:block"}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={current === id ? "true" : undefined}
+                    className={
+                      isContact
+                        ? "flex min-h-11 items-center rounded-full bg-card px-4 font-bold hover:bg-accent hover:text-accent-foreground"
+                        : "flex min-h-11 items-center px-2 decoration-3 underline-offset-8 hover:underline aria-current:underline lg:px-4"
+                    }
+                  >
+                    <span className="trim-label">{t.nav[id]}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          onClick={toggleLocale}
+          aria-label={t.switchLocale}
+          className={`grid ${iconButton}`}
+        >
+          <span className="trim-label">{locale === "fr" ? "EN" : "FR"}</span>
+        </button>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={themeLabel}
+          className={`hidden md:grid ${iconButton}`}
+        >
+          <ThemeIcon size={20} />
+        </button>
+        <button
+          type="button"
+          popoverTarget="menu"
+          aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+          className={`-mr-2.5 grid md:hidden ${iconButton}`}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* "hidden" keeps it closed in browsers that do not know popovers, such as Safari 16. */}
+      <nav
+        ref={menuRef}
+        id="menu"
+        popover="auto"
+        onToggle={(event) => setMenuOpen(event.newState === "open")}
+        aria-label={t.nav.label}
+        className="top-18 m-0 hidden h-[calc(100dvh-4.5rem)] w-full bg-accent px-4 py-6 text-accent-foreground open:max-md:block sm:px-6"
+      >
+        <ul>
+          {sections.map((id) => (
+            <li key={id}>
               <a
-                href={link.href}
-                aria-current={active === link.id ? "true" : undefined}
-                className={`relative cursor-pointer font-mono text-xs uppercase tracking-[0.15em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
-                  active === link.id
-                    ? "text-foreground after:w-full"
-                    : "text-muted after:w-0 hover:text-foreground hover:after:w-full"
-                }`}
+                href={`#${id}`}
+                onClick={closeMenu}
+                className="flex min-h-16 items-center text-headline"
               >
-                {link.label}
+                {t.nav[id]}
               </a>
             </li>
           ))}
-          <li className="ml-1 flex items-center gap-1 border-l border-hairline pl-4">
-            <button
-              onClick={toggleLocale}
-              aria-label="Toggle language"
-              className="flex cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:bg-accent-muted hover:text-foreground"
-            >
-              <Globe size={15} />
-              {locale.toUpperCase()}
-            </button>
-            <button
-              onClick={toggle}
-              aria-label="Toggle theme"
-              className="cursor-pointer rounded-md p-2 text-muted transition-colors hover:bg-accent-muted hover:text-foreground"
-            >
-              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-          </li>
         </ul>
-
-        {/* Mobile buttons */}
-        <div className="flex items-center gap-1 md:hidden">
-          <button
-            onClick={toggleLocale}
-            aria-label="Toggle language"
-            className="flex cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:text-foreground"
-          >
-            <Globe size={15} />
-            {locale.toUpperCase()}
-          </button>
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="cursor-pointer rounded-md p-2 text-muted transition-colors hover:text-foreground"
-          >
-            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button
-            className="cursor-pointer p-1 text-foreground"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={toggle}
+          className="mt-6 flex min-h-12 cursor-pointer items-center gap-3 font-bold"
+        >
+          <ThemeIcon size={20} />
+          {themeLabel}
+        </button>
       </nav>
-
-      {/* Mobile nav */}
-      {mobileOpen && (
-        <div className="border-t border-hairline bg-background/95 backdrop-blur-md md:hidden">
-          <ul className="flex flex-col gap-1 px-4 py-4 sm:px-6">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`block cursor-pointer rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-[0.12em] transition-colors ${
-                    active === link.id
-                      ? "bg-accent-muted text-accent"
-                      : "text-muted hover:bg-accent-muted hover:text-foreground"
-                  }`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </header>
   );
 }

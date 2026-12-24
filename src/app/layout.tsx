@@ -1,42 +1,37 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Overpass } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { education, experiences, personalInfo } from "@/data/resume";
+import { siteUrl } from "@/lib/site";
 import ThemeProvider from "@/components/ThemeProvider";
-import LocaleProvider from "@/i18n/LocaleProvider";
-import "./globals.css";
+import "@/app/globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const overpass = Overpass({
+  variable: "--font-overpass",
   subsets: ["latin"],
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://localhost:3000";
 
 export const metadata: Metadata = {
-  title: "Sacha AMARA - Developpeur Full-Stack Java/React & DevOps",
-  description: "Portfolio de Sacha AMARA, developpeur Full-Stack Java/React & DevOps avec 6 ans d'experience en developpement applicatif, CI/CD et DevOps.",
   metadataBase: new URL(siteUrl),
-  openGraph: {
-    title: "Sacha AMARA - Developpeur Full-Stack Java/React & DevOps",
-    description: "6 ans d'experience en Java, React, Spring Boot, Docker, Kubernetes, CI/CD. Portfolio et projets.",
-    type: "website",
-    locale: "fr_FR",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sacha AMARA - Developpeur Full-Stack Java/React & DevOps",
-    description: "6 ans d'experience en Java, React, Spring Boot, Docker, Kubernetes, CI/CD.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#26262a",
+};
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: personalInfo.name,
+  url: siteUrl,
+  jobTitle: experiences[0].role.fr,
+  alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+  address: { "@type": "PostalAddress", addressLocality: personalInfo.location, addressCountry: "FR" },
+  sameAs: [personalInfo.linkedin, personalInfo.github],
+};
+
+// Runs before the first paint, so visitors who chose the light theme never see a dark flash.
+const applyStoredTheme = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch{}`;
 
 export default function RootLayout({
   children,
@@ -44,13 +39,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider>
-          <LocaleProvider>{children}</LocaleProvider>
-        </ThemeProvider>
+    <html lang="fr" className={overpass.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: applyStoredTheme }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+      </head>
+      <body className="font-sans antialiased">
+        <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
       </body>
     </html>

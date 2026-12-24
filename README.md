@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sacha Amara’s portfolio
 
-## Getting Started
+The site of a full-stack Java/React and DevOps developer in Paris: <https://my-portfolio-new-zeta-six.vercel.app>. Next.js, React, TypeScript, Tailwind CSS.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The address of the site is in `src/lib/site.ts`, and `NEXT_PUBLIC_SITE_URL` overrides it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Update the content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Everything the page says about Sacha lives in `src/data/resume.ts`, in French and English. Interface labels are in `src/i18n/translations.ts`.
 
-## Learn More
+To add a job:
 
-To learn more about Next.js, take a look at the following resources:
+1. Add it at the top of `experiences`, with a `start` and no `end`.
+2. Give the previous job its `end`.
+3. Add the new id to `usedIn` for each skill it used.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The current-job panel, the durations and the skills timeline follow from those dates.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The English version has its own address, `/en`.
 
-## Deploy on Vercel
+## The ring road
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The hero runs a small traffic simulation. `src/lib/traffic.ts` moves the vehicles with the Intelligent Driver Model, `src/lib/ringScene.ts` draws them, and `src/data/ringRoad.ts` holds the outline of the boulevard périphérique.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design rules are in `DESIGN.md`.

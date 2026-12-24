@@ -1,188 +1,266 @@
+import type { Locale } from "@/i18n/translations";
+
+type Localized<T = string> = Record<Locale, T>;
+
+export interface Engagement {
+  id: string;
+  name: Localized;
+  /** For the skills timeline, where the full name does not fit. */
+  shortName?: Localized;
+  role: Localized;
+  /** "YYYY-MM", or "YYYY" when the month is not known. */
+  start: string;
+  /** Left out while the work is still going on. */
+  end?: string;
+  /** What was achieved, in one line. The largest text of its block. */
+  headline: Localized;
+  paragraphs: Localized<string[]>;
+  stack: string[];
+  link?: { label: Localized; href: string };
+  /** An illustration that belongs to this story. */
+  figure?: "polling" | "ringRoad";
+}
+
+export interface Project extends Engagement {
+  diagram: "emails" | "blueGreen";
+  caption: Localized;
+}
+
 export const personalInfo = {
-  name: "Sacha AMARA",
-  title: "Developpeur Full-Stack Java / React & DevOps",
-  bio: "6 ans d'experience en developpement Full-Stack Java/React (assurance, secteur public, mobilite). Je concois des API Spring Boot securisees (Keycloak, Spring Security) et des interfaces React, et j'interviens sur toute la chaine de livraison : CI/CD, infrastructure as code, observabilite et support de production N3.",
+  name: "Sacha Amara",
+  title: {
+    fr: "développeur full-stack Java, React et DevOps",
+    en: "full-stack Java, React and DevOps developer",
+  },
+  intro: {
+    fr: "Six ans d’expérience dans l’assurance, le secteur public et la mobilité. Aujourd’hui au ministère de l’Intérieur, à Paris.",
+    en: "Six years of experience in insurance, the public sector and mobility. Now at the French Ministry of the Interior, in Paris.",
+  },
   email: "amarasacha2@gmail.com",
   github: "https://github.com/RedSnoww12",
   linkedin: "https://www.linkedin.com/in/sacha-amara-pirollo-77320b1a8/",
-  location: "Paris, France",
+  location: "Paris",
+  cv: { fr: "/cv.pdf", en: "/cv.pdf" },
 };
 
-export interface Skill {
-  name: string;
-  level: number; // 1-5
-  category: "languages" | "frameworks" | "devops" | "databases" | "methods" | "tools";
-}
-
-export const skills: Skill[] = [
-  // Languages
-  { name: "Java 21", level: 5, category: "languages" },
-  { name: "TypeScript", level: 5, category: "languages" },
-  { name: "SQL", level: 4, category: "languages" },
-  { name: "HTML5 & CSS3", level: 4, category: "languages" },
-
-  // Frameworks
-  { name: "Spring Boot / Security", level: 4, category: "frameworks" },
-  { name: "React JS", level: 4, category: "frameworks" },
-  { name: "React Native", level: 4, category: "frameworks" },
-  { name: "Angular", level: 3, category: "frameworks" },
-  { name: "Spring Cloud Eureka", level: 4, category: "frameworks" },
-  { name: "Hibernate / JPA", level: 4, category: "frameworks" },
-  { name: "Keycloak (OAuth2 / OIDC)", level: 4, category: "frameworks" },
-
-  // DevOps
-  { name: "Docker", level: 4, category: "devops" },
-  { name: "Kubernetes", level: 4, category: "devops" },
-  { name: "OpenShift", level: 4, category: "devops" },
-  { name: "GitLab CI/CD", level: 4, category: "devops" },
-  { name: "Azure Pipeline", level: 4, category: "devops" },
-  { name: "Ansible", level: 4, category: "devops" },
-  { name: "Terraform", level: 3, category: "devops" },
-  { name: "Helm", level: 3, category: "devops" },
-
-  // Databases
-  { name: "PostgreSQL", level: 4, category: "databases" },
-  { name: "MySQL", level: 4, category: "databases" },
-  { name: "MongoDB", level: 4, category: "databases" },
-  { name: "Flyway", level: 4, category: "databases" },
-
-  // Methods
-  { name: "SAFe", level: 4, category: "methods" },
-  { name: "Scrum / Agile", level: 5, category: "methods" },
-  { name: "TDD", level: 4, category: "methods" },
-  { name: "Clean Code / SOLID", level: 5, category: "methods" },
-  { name: "BDD (Gherkin)", level: 4, category: "methods" },
-  { name: "Hexagonal Architecture", level: 4, category: "methods" },
-
-  // Tools
-  { name: "Prometheus", level: 4, category: "tools" },
-  { name: "Grafana", level: 4, category: "tools" },
-  { name: "Loki", level: 4, category: "tools" },
-  { name: "SonarQube", level: 4, category: "tools" },
-  { name: "Checkmarx", level: 3, category: "tools" },
-  { name: "RabbitMQ", level: 4, category: "tools" },
-  { name: "Kafka", level: 3, category: "tools" },
-  { name: "OpenAPI", level: 4, category: "tools" },
-  { name: "Figma", level: 3, category: "tools" },
-];
-
-export const skillCategories: Record<string, string> = {
-  languages: "Langages",
-  frameworks: "Frameworks",
-  devops: "DevOps & CI/CD",
-  databases: "Bases de donnees",
-  methods: "Methodologies",
-  tools: "Outils",
-};
-
-export interface Experience {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  type: "professional" | "project";
-  description: string[];
-  skills: string[];
-}
-
-export const experiences: Experience[] = [
+export const experiences: Engagement[] = [
   {
-    company: "Ministere de l'Interieur",
-    role: "Developpeur Full-Stack Java/React & DevOps",
-    period: "Sept. 2025 - Aujourd'hui",
-    location: "Paris",
-    type: "professional",
-    description: [
-      "Build & Run des applications RDVPermis (prise de rendez-vous aux examens du permis de conduire) et ConSta, dans une equipe de 4 devs, 1 Tech Lead et 1 PO, au sein d'un programme SAFe de 150 personnes.",
-      "Projet d'innovation (initiative personnelle) : notification des editeurs partenaires via RabbitMQ (streams par departement) en remplacement du polling, pour reduire la charge sur le SI, et redaction de l'ADR associe.",
-      "Conception et developpement d'API REST : validation des entrees, gestion centralisee des erreurs (@ControllerAdvice), documentation OpenAPI.",
-      "Securisation via Spring Security et Keycloak : flows Authorization Code et Client Credentials, gestion des roles (JWT, @PreAuthorize).",
-      "Architecture hexagonale (ports & adaptateurs) et optimisation des requetes JPQL.",
-      "DevOps : stockage objet S3 (Ansible / Terraform), pipelines CI/CD avec analyse de securite Checkmarx, livraisons hebdomadaires (recette, preprod, prod).",
-      "Observabilite : dashboards metier et techniques (Prometheus, Loki, Grafana), pyramide de tests et support de production N3.",
+    id: "interieur",
+    name: { fr: "Ministère de l’Intérieur", en: "French Ministry of the Interior" },
+    shortName: { fr: "Intérieur", en: "Interior" },
+    role: {
+      fr: "Développeur full-stack Java/React et DevOps",
+      en: "Full-stack Java/React and DevOps developer",
+    },
+    start: "2025-09",
+    headline: {
+      fr: "Mon initiative\u00a0: un serveur qui prévient, au lieu d’être interrogé en boucle",
+      en: "My initiative: a server that sends updates, instead of being asked over and over",
+    },
+    paragraphs: {
+      fr: [
+        "RdvPermis gère les rendez-vous aux examens du permis de conduire. J’ai proposé de remplacer le polling des logiciels partenaires par des événements RabbitMQ, avec un stream par département, pour alléger le système. J’ai conçu et développé la solution, et rédigé la décision d’architecture (ADR).",
+        "Au quotidien, je développe des API REST sécurisées et des interfaces React en TypeScript, dans une architecture hexagonale, avec une livraison par semaine. J’ai créé des tableaux de bord pour les équipes métier, et j’assure le support de production de niveau\u00a03 deux semaines par trimestre. L’équipe compte quatre développeurs, un tech lead et un PO, dans un programme de 150\u00a0personnes.",
+      ],
+      en: [
+        "RdvPermis is the booking service for French driving tests. I proposed replacing the polling done by partner software with RabbitMQ events, one stream per French department, to take load off the system. I designed and built it, and wrote the architecture decision record (ADR).",
+        "Day to day, I build secure REST APIs and React interfaces in TypeScript, with a hexagonal architecture and one release a week. I created dashboards for the business teams, and I handle level-3 production support two weeks per quarter. The team is four developers, a tech lead and a product owner, within a program of 150\u00a0people.",
+      ],
+    },
+    figure: "polling",
+    link: {
+      label: {
+        fr: "RdvPermis sur service-public.gouv.fr",
+        en: "RdvPermis on service-public.gouv.fr, in French",
+      },
+      href: "https://www.service-public.gouv.fr/particuliers/vosdroits/R59785",
+    },
+    stack: [
+      "Java",
+      "TypeScript",
+      "Spring Boot",
+      "Spring Security",
+      "Keycloak",
+      "RabbitMQ",
+      "React",
+      "Docker",
+      "GitLab CI",
+      "Ansible",
+      "Terraform",
+      "Grafana",
     ],
-    skills: ["Java", "Spring Boot", "Spring Security", "Keycloak", "React", "RabbitMQ", "Testcontainers", "GitLab CI", "Checkmarx", "Ansible", "Terraform", "Grafana"],
   },
   {
-    company: "AXA France",
-    role: "Developpeur Full-Stack Java/React",
-    period: "Sept. 2022 - Sept. 2025",
-    location: "Paris",
-    type: "professional",
-    description: [
-      "Refonte des parcours de souscription en ligne en ReactJS 18 et Java 21 Spring Boot, ameliorant l'experience utilisateur et la maintenabilite du code.",
-      "Deploiement d'applications conteneurisees sur OpenShift (CaaS) pour assurer la scalabilite et la fiabilite en production.",
-      "Participation au cycle Agile Scrum : redaction des user stories, planification des sprints et suivi des ceremonies.",
-      "Mise en place de tests BDD avec Gherkin et developpement pilote par les tests (TDD), garantissant la qualite du code et le respect des principes SOLID.",
-    ],
-    skills: ["Java 17 → 21", "React", "Gherkin", "TDD", "JUnit", "Mockito", "Docker", "SOLID", "Agile Scrum"],
+    id: "axa",
+    name: { fr: "AXA France", en: "AXA France" },
+    shortName: { fr: "AXA", en: "AXA" },
+    role: {
+      fr: "Développeur full-stack Java/React",
+      en: "Full-stack Java/React developer",
+    },
+    start: "2022-09",
+    end: "2025-09",
+    headline: {
+      fr: "La souscription en ligne, refaite en React et Spring Boot",
+      en: "Buying insurance online, rebuilt in React and Spring Boot",
+    },
+    paragraphs: {
+      fr: [
+        "En alternance pendant mon master, j’ai participé à la refonte des parcours de souscription, avec React\u00a018 et TypeScript pour l’interface, et Java\u00a021 côté serveur. J’ai mis en place des tests BDD en Gherkin, développé en TDD et déployé les applications en conteneurs sur OpenShift.",
+        "Dans l’équipe Scrum, j’écrivais les user stories et je participais à la planification des sprints.",
+      ],
+      en: [
+        "As an apprentice during my master’s, I worked on rebuilding the online purchase journeys, with React\u00a018 and TypeScript for the interface, and Java\u00a021 on the server. I set up BDD tests in Gherkin, worked with TDD, and deployed the applications in containers on OpenShift.",
+        "In the Scrum team, I wrote user stories and took part in sprint planning.",
+      ],
+    },
+    stack: ["Java 17 → 21", "TypeScript", "Spring Boot", "React 18", "Gherkin", "Docker", "OpenShift"],
   },
   {
-    company: "SEMERU",
-    role: "Developpeur Java/Angular",
-    period: "Sept. 2020 - Sept. 2022",
-    location: "Paris",
-    type: "professional",
-    description: [
-      "Refonte d'un logiciel d'hypervision du peripherique parisien : migration d'une architecture monolithique vers une architecture microservices Angular/Spring Boot, ameliorant la maintenabilite et les performances.",
-      "Developpement d'un microservice d'integration en temps reel des donnees du radar de voie reservee, via une architecture evenementielle (RabbitMQ).",
-    ],
-    skills: ["Java 11 → 17", "Spring Boot", "Angular", "API REST", "RabbitMQ", "Event Driven", "Docker"],
+    id: "semeru",
+    name: { fr: "SEMERU", en: "SEMERU" },
+    role: { fr: "Développeur Java/Angular", en: "Java/Angular developer" },
+    start: "2020-09",
+    end: "2022-09",
+    headline: {
+      fr: "Superviser le périphérique parisien, du monolithe aux microservices",
+      en: "Monitoring the Paris ring road, from a monolith to microservices",
+    },
+    paragraphs: {
+      fr: [
+        "C’est la route dessinée en haut de cette page. J’ai travaillé à la refonte d’un logiciel qui la supervise\u00a0: un seul bloc, découpé en microservices Spring Boot, avec une interface Angular.",
+        "J’ai développé le microservice qui intègre en temps réel les données du radar de voie réservée, déjà avec des événements RabbitMQ.",
+      ],
+      en: [
+        "That is the road drawn at the top of this page. I worked on rebuilding software that monitors it: a monolith, split into Spring Boot microservices with an Angular interface.",
+        "I built the microservice that takes in data from the reserved-lane radar in real time, already with RabbitMQ events.",
+      ],
+    },
+    figure: "ringRoad",
+    stack: ["Java 11 → 17", "TypeScript", "Spring Boot", "RabbitMQ", "Angular", "Docker"],
   },
 ];
-
-export interface Project {
-  title: string;
-  role: string;
-  period: string;
-  description: string[];
-  skills: string[];
-  github?: string;
-}
 
 export const projects: Project[] = [
   {
-    title: "MyCloseShop",
-    role: "Lead Back-end & Ops",
-    period: "2024 - Aujourd'hui",
-    description: [
-      "Application mobile de prise de rendez-vous en React Native, developpee en equipe de 5 (2 developpeurs front, 3 back).",
-      "Lead technique du back-end et de l'infrastructure : choix d'architecture, revues de code, repartition des taches.",
-      "Back-end en microservices Spring Boot, APIs REST securisees (Spring Security, JWT) et decouverte de services Spring Cloud Eureka.",
-      "Persistance PostgreSQL avec Hibernate/JPA et migrations versionnees via Flyway, deploiement sur AKS (Azure Kubernetes Service).",
-      "Communication asynchrone via RabbitMQ : envoi des e-mails de rendez-vous, de confirmation et de paiement sans bloquer le parcours utilisateur.",
+    id: "mycloseshop",
+    diagram: "emails",
+    caption: {
+      fr: "Les e-mails de rendez-vous, de confirmation et de paiement partent par RabbitMQ\u00a0: l’utilisateur ne les attend pas.",
+      en: "Booking, confirmation and payment e-mails go through RabbitMQ, so the user never waits for them.",
+    },
+    name: { fr: "MyCloseShop", en: "MyCloseShop" },
+    role: { fr: "Lead back-end et ops", en: "Back-end and ops lead" },
+    start: "2024",
+    headline: {
+      fr: "Une application mobile de prise de rendez-vous",
+      en: "A mobile app for booking appointments",
+    },
+    paragraphs: {
+      fr: [
+        "Nous sommes cinq, deux au front et trois au back. Je mène le back-end et l’infrastructure\u00a0: choix d’architecture, revues de code et répartition des tâches.",
+        "L’application est en React Native. Derrière, des microservices Spring Boot, une base PostgreSQL et un déploiement sur AKS, le Kubernetes d’Azure.",
+      ],
+      en: [
+        "There are five of us, two on the front end and three on the back end. I lead the back end and the infrastructure: architecture choices, code reviews and task allocation.",
+        "The app is in React Native. Behind it, Spring Boot microservices, a PostgreSQL database, and a deployment on AKS, Azure’s Kubernetes.",
+      ],
+    },
+    stack: [
+      "Java 21",
+      "TypeScript",
+      "Spring Boot",
+      "PostgreSQL",
+      "Flyway",
+      "RabbitMQ",
+      "AKS",
+      "React Native",
     ],
-    skills: ["Java 21", "Spring Boot", "Spring Security", "JWT", "JPA", "PostgreSQL", "Flyway", "Eureka", "RabbitMQ", "AKS", "React Native"],
-    github: "https://github.com/RedSnoww12",
   },
   {
-    title: "Quantum Motors",
-    role: "Developpeur DevOps",
-    period: "2025",
-    description: [
-      "Migration complete de l'infrastructure vers Docker/Kubernetes, standardisant les deploiements sur un cluster K8s.",
-      "Installation automatisee d'une plateforme GitLab CI/CD (via Ansible) et deploiement de runners GitLab sur le cluster.",
-      "Pipeline CI/CD complete (build, tests, analyse qualite, deploiement) avec strategie Blue/Green pour zero downtime.",
-      "Stack de supervision PLG (Prometheus, Grafana, Loki) pour monitorer la performance de l'ecosysteme applicatif.",
-    ],
-    skills: ["Docker", "Kubernetes", "GitLab CI/CD", "Prometheus", "Grafana", "Loki", "Ansible"],
+    id: "quantum-motors",
+    diagram: "blueGreen",
+    caption: {
+      fr: "Déploiement blue/green\u00a0: le trafic passe d’une version à l’autre sans interruption.",
+      en: "Blue/green deployment: traffic moves from one version to the next with zero downtime.",
+    },
+    name: { fr: "Quantum Motors", en: "Quantum Motors" },
+    role: { fr: "Développeur DevOps", en: "DevOps developer" },
+    start: "2025",
+    end: "2025",
+    headline: {
+      fr: "Une infrastructure passée sur Kubernetes",
+      en: "An infrastructure moved to Kubernetes",
+    },
+    paragraphs: {
+      fr: [
+        "J’ai travaillé à la migration de l’infrastructure vers Docker et Kubernetes, et à l’installation de la plateforme GitLab avec Ansible. Le pipeline enchaîne build, tests, analyse de qualité et déploiement.",
+        "La supervision repose sur Prometheus, Grafana et Loki.",
+      ],
+      en: [
+        "I worked on moving the infrastructure to Docker and Kubernetes, and on installing the GitLab platform with Ansible. The pipeline runs build, tests, quality analysis and deployment.",
+        "Monitoring relies on Prometheus, Grafana and Loki.",
+      ],
+    },
+    stack: ["Docker", "Kubernetes", "GitLab CI", "Ansible", "Prometheus", "Grafana", "Loki"],
   },
 ];
 
 export const education = {
-  degree: "Master Architecte Logiciel & Developpeur d'Application (M2)",
-  school: "ETNA Paris",
-  period: "2022 - 2025",
-  description: "3 ans d'alternance sur base de 3 semaines en entreprise sur projets.",
+  degree: {
+    fr: "Master Architecte logiciel et développeur d’application (M2)",
+    en: "Master’s in Software Architecture and Application Development",
+  },
+  school: "ETNA, Paris",
+  start: "2022",
+  end: "2025",
+  description: {
+    fr: "Trois ans d’alternance chez AXA France, trois semaines par mois en entreprise.",
+    en: "Three-year apprenticeship at AXA France, working there three weeks a month.",
+  },
 };
 
-export interface Language {
+export const spokenLanguages: Localized = {
+  fr: "Français, langue maternelle. Anglais B2, niveau professionnel.",
+  en: "French, native speaker. English B2, professional level.",
+};
+
+export const programmingLanguages: Localized = {
+  fr: "Java 21, TypeScript et SQL",
+  en: "Java 21, TypeScript and SQL",
+};
+
+export interface Skill {
   name: string;
-  level: string;
-  flag: string;
+  /** Ids of the experiences and projects where it was used. */
+  usedIn: string[];
 }
 
-export const languages: Language[] = [
-  { name: "Francais", level: "Natif", flag: "FR" },
-  { name: "Anglais", level: "B2 - Professionnel", flag: "EN" },
+/** Still in use first, then by length of use. */
+export const skills: Skill[] = [
+  { name: "Java", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
+  { name: "TypeScript", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
+  { name: "Spring Boot", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
+  { name: "Docker", usedIn: ["semeru", "axa", "interieur", "quantum-motors"] },
+  { name: "JUnit, Mockito", usedIn: ["semeru", "axa", "interieur"] },
+  { name: "React", usedIn: ["axa", "interieur"] },
+  { name: "RabbitMQ", usedIn: ["semeru", "interieur", "mycloseshop"] },
+  { name: "Spring Security", usedIn: ["interieur", "mycloseshop"] },
+  { name: "Hibernate/JPA", usedIn: ["interieur", "mycloseshop"] },
+  { name: "GitLab CI", usedIn: ["interieur", "quantum-motors"] },
+  { name: "Ansible", usedIn: ["interieur", "quantum-motors"] },
+  { name: "Prometheus, Grafana, Loki", usedIn: ["interieur", "quantum-motors"] },
+  { name: "Keycloak", usedIn: ["interieur"] },
+  { name: "Terraform", usedIn: ["interieur"] },
+  { name: "Kubernetes", usedIn: ["mycloseshop", "quantum-motors"] },
+  { name: "PostgreSQL, Flyway", usedIn: ["mycloseshop"] },
+  { name: "React Native", usedIn: ["mycloseshop"] },
+  { name: "OpenShift", usedIn: ["axa"] },
+  { name: "Gherkin", usedIn: ["axa"] },
+  { name: "Angular", usedIn: ["semeru"] },
 ];
+
+export const otherSkills: Localized = {
+  fr: "OpenAPI, Kafka, MySQL, SonarQube, l’architecture hexagonale, SOLID, le TDD, Scrum et SAFe",
+  en: "OpenAPI, Kafka, MySQL, SonarQube, hexagonal architecture, SOLID, TDD, Scrum and SAFe",
+};

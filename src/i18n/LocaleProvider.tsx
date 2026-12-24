@@ -3,14 +3,15 @@
 import {
   createContext,
   useContext,
-  useCallback,
+  useEffect,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import translations, { type Locale, type Translations } from "./translations";
+import translations, { type Locale, type Translations } from "@/i18n/translations";
+import { createPreference } from "@/lib/preference";
+import { homePath } from "@/lib/site";
 
-const LOCALE_KEY = "locale";
-const LOCALE_EVENT = "locale-change";
+const localePreference = createPreference<Locale>("locale", ["fr", "en"]);
 
 const LocaleContext = createContext<{
   locale: Locale;
@@ -24,35 +25,51 @@ const LocaleContext = createContext<{
 
 export const useLocale = () => useContext(LocaleContext);
 
-function subscribe(callback: () => void) {
-  window.addEventListener(LOCALE_EVENT, callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener(LOCALE_EVENT, callback);
-    window.removeEventListener("storage", callback);
-  };
+/** The address wins over the stored preference, so that a link opens in the language it was sent in. */
+function readLocale(): Locale {
+  const { pathname, search } = window.location;
+  if (pathname === homePath.en) return "en";
+
+  const requested = new URLSearchParams(search).get("lang");
+  return requested === "fr" || requested === "en" ? requested : localePreference.get();
 }
 
-function getSnapshot(): Locale {
-  const stored = localStorage.getItem(LOCALE_KEY) as Locale | null;
-  return stored && translations[stored] ? stored : "fr";
+/** The current page in another language: its own path for the home page, "?lang" elsewhere. */
+function addressIn(locale: Locale) {
+  const { pathname, hash } = window.location;
+  const isHome = Object.values(homePath).includes(pathname);
+  return (isHome ? homePath[locale] : `${pathname}?lang=${locale}`) + hash;
 }
 
-// Server (and first hydration render) always assume the default locale.
-const getServerSnapshot = (): Locale => "fr";
+interface LocaleProviderProps {
+  /** The language the server renders. */
+  initialLocale: Locale;
+  children: ReactNode;
+}
 
-export default function LocaleProvider({ children }: { children: ReactNode }) {
-  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+export default function LocaleProvider({ initialLocale, children }: LocaleProviderProps) {
+  const locale = useSyncExternalStore(
+    localePreference.subscribe,
+    readLocale,
+    () => initialLocale,
+  );
 
-  const toggleLocale = useCallback(() => {
-    const next: Locale = locale === "fr" ? "en" : "fr";
-    localStorage.setItem(LOCALE_KEY, next);
-    window.dispatchEvent(new Event(LOCALE_EVENT));
-  }, [locale]);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    if (locale !== initialLocale) window.history.replaceState(null, "", addressIn(locale));
+  }, [locale, initialLocale]);
+
+  function toggleLocale() {
+    const next = locale === "fr" ? "en" : "fr";
+    window.history.replaceState(null, "", addressIn(next));
+    localePreference.set(next);
+  }
 
   return (
     <LocaleContext.Provider value={{ locale, t: translations[locale], toggleLocale }}>
-      {children}
+      <div lang={locale} className="contents">
+        {children}
+      </div>
     </LocaleContext.Provider>
   );
 }

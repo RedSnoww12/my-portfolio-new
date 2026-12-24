@@ -1,111 +1,88 @@
 "use client";
 
-import { Github, Linkedin, ArrowDown, Download } from "lucide-react";
-import { motion } from "framer-motion";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { personalInfo } from "@/data/resume";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { usePrefersReducedMotion } from "@/lib/reducedMotion";
+import type { TrafficMode } from "@/lib/traffic";
+import RingRoad from "@/components/RingRoad";
+import TextLink from "@/components/TextLink";
+import TrafficControls from "@/components/TrafficControls";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+/** Once the ring is in sight, how long the jam lasts before the switch moves to "after" by itself. */
+const OPENING_JAM_MS = 2500;
 
 export default function Hero() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [pausedByVisitor, setPausedByVisitor] = useState<boolean | null>(null);
+  const [chosenMode, setChosenMode] = useState<TrafficMode | null>(null);
+  const [opened, setOpened] = useState(false);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const ringSeen = useInView(ringRef, { amount: 0.6, once: true });
+
+  const paused = pausedByVisitor ?? prefersReducedMotion;
+  const mode = chosenMode ?? (opened || prefersReducedMotion ? "after" : "before");
+
+  useEffect(() => {
+    if (!ringSeen || paused || opened) return;
+    const timer = setTimeout(() => setOpened(true), OPENING_JAM_MS);
+    return () => clearTimeout(timer);
+  }, [ringSeen, paused, opened]);
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-dvh flex-col justify-center overflow-hidden px-4 pt-24 pb-20 sm:px-6"
+      className="px-4 pt-4 [--ring:100%] sm:px-6 lg:px-12 lg:pt-0 lg:[--ring:max(38rem,min(100vw-24rem,(100dvh-10.5rem)*1.223))]"
     >
-      {/* Editorial dotted grid background */}
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="mx-auto grid max-w-[112rem] gap-y-6 [grid-template-areas:'intro'_'note'_'ring'] lg:grid-cols-[minmax(0,20rem)_var(--ring)] lg:grid-rows-[1fr_auto_auto] lg:justify-between lg:gap-x-8 lg:gap-y-6 lg:[grid-template-areas:'._ring'_'note_ring'_'controls_ring']">
+        <div className="[grid-area:intro] lg:w-[calc(var(--ring)*0.7)] lg:translate-x-[calc(var(--ring)*0.049)] lg:translate-y-[calc(var(--ring)*0.02)] lg:place-self-center lg:text-center lg:[grid-area:ring]">
+          <h1 className="text-[clamp(2.25rem,1.1rem+6vw,4rem)] leading-none font-extrabold tracking-[-0.03em] lg:text-[length:calc(var(--ring)*0.064)]">
+            {personalInfo.name},{" "}
+            <span className="block text-balance">
+              {/* Keeps "full-stack" from breaking at its hyphen. */}
+              {personalInfo.title[locale].split(" ").map((word) => (
+                <Fragment key={word}>
+                  <span className="whitespace-nowrap">{word}</span>{" "}
+                </Fragment>
+              ))}
+            </span>
+          </h1>
+          <p className="mt-5 max-w-[34rem] text-lg leading-normal text-pretty lg:mx-auto lg:text-balance xl:text-xl">
+            {personalInfo.intro[locale]}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-bold lg:justify-center">
+            <a
+              href="#contact"
+              className="flex min-h-12 items-center rounded-full bg-accent px-6 text-accent-foreground outline-foreground hover:bg-foreground hover:text-background"
+            >
+              <span className="trim-label">{t.contactMe}</span>
+            </a>
+            <TextLink href={personalInfo.cv[locale]} download="CV-Sacha-Amara.pdf">
+              {t.downloadCv}
+            </TextLink>
+          </div>
+        </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
-        {/* Status / location line */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
-          className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-          </span>
-          {personalInfo.location}
-        </motion.div>
+        <div className="max-w-[34rem] space-y-3 text-pretty [grid-area:note]">
+          <p className="font-bold">{t.traffic.subject}</p>
+          <p className="text-muted">{t.traffic.change}</p>
+        </div>
 
-        {/* Name — oversized display type */}
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08, ease }}
-          className="mt-6 text-balance text-5xl font-semibold leading-[0.95] tracking-tight text-foreground sm:text-7xl md:text-8xl"
-        >
-          {personalInfo.name}
-        </motion.h1>
+        <div ref={ringRef} className="relative self-center [grid-area:ring]">
+          <RingRoad mode={mode} paused={paused} />
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18, ease }}
-          className="mt-5 max-w-2xl text-xl font-medium text-accent sm:text-2xl"
-        >
-          {t.hero.title}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.26, ease }}
-          className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg"
-        >
-          {t.hero.bio}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.34, ease }}
-          className="mt-9 flex flex-wrap items-center gap-3"
-        >
-          <a
-            href="/cv.pdf"
-            download
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <Download size={18} className="transition-transform group-hover:translate-y-0.5" />
-            {t.hero.downloadCv}
-          </a>
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-card-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <Github size={18} />
-            GitHub
-          </a>
-          <a
-            href={personalInfo.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-card-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <Linkedin size={18} />
-            LinkedIn
-          </a>
-        </motion.div>
+        <div className="translate-x-[3%] translate-y-[5%] place-self-center [grid-area:ring] lg:translate-none lg:place-self-start lg:[grid-area:controls]">
+          <TrafficControls
+            mode={mode}
+            onModeChange={setChosenMode}
+            paused={paused}
+            onPausedChange={setPausedByVisitor}
+          />
+        </div>
       </div>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer text-muted transition-colors hover:text-foreground sm:left-6 sm:translate-x-0"
-        aria-label="Scroll to content"
-      >
-        <ArrowDown size={22} className="animate-bounce" />
-      </motion.a>
     </section>
   );
 }

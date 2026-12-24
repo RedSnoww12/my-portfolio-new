@@ -1,74 +1,50 @@
 "use client";
 
-import { Mail, Github, Linkedin } from "lucide-react";
-import { motion } from "framer-motion";
 import { personalInfo } from "@/data/resume";
 import { useLocale } from "@/i18n/LocaleProvider";
-import SectionHeading from "./SectionHeading";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import TextLink from "@/components/TextLink";
 
 export default function Contact() {
-  const { t } = useLocale();
-
-  const cards = [
-    {
-      href: `mailto:${personalInfo.email}`,
-      icon: Mail,
-      label: "Email",
-      detail: personalInfo.email,
-      external: false,
-    },
-    {
-      href: personalInfo.github,
-      icon: Github,
-      label: "GitHub",
-      detail: "RedSnoww12",
-      external: true,
-    },
-    {
-      href: personalInfo.linkedin,
-      icon: Linkedin,
-      label: "LinkedIn",
-      detail: "Sacha Amara-Pirollo",
-      external: true,
-    },
-  ];
+  const { t, locale } = useLocale();
 
   return (
-    <section id="contact" className="px-4 py-24 sm:px-6">
+    <section
+      id="contact"
+      className="-scroll-mt-4 bg-accent px-4 pt-20 pb-8 text-accent-foreground [--muted:var(--accent-muted)] selection:bg-accent-foreground selection:text-accent sm:px-6 lg:px-12"
+    >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="06" eyebrow={t.contact.subtitle} title={t.contact.title} />
+        <h2 className="text-title">{t.contact.title}</h2>
+        <p className="mt-4 text-lead text-pretty">{t.contact.text}</p>
 
-        <p className="mb-10 max-w-xl text-base leading-relaxed text-muted">
-          {t.contact.description}
-        </p>
+        <a
+          href={`mailto:${personalInfo.email}`}
+          className="mt-8 inline-block py-2 text-[clamp(1.375rem,7vw,4rem)] leading-tight font-extrabold tracking-[-0.03em] underline decoration-[0.055em] underline-offset-[0.14em] hover:decoration-[0.1em]"
+        >
+          {personalInfo.email}
+        </a>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          {cards.map((card, i) => (
-            <motion.a
-              key={card.label}
-              href={card.href}
-              target={card.external ? "_blank" : undefined}
-              rel={card.external ? "noopener noreferrer" : undefined}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
-              className="group flex cursor-pointer items-center gap-4 rounded-lg border border-card-border bg-card p-5 transition-colors duration-300 hover:border-accent/50"
-            >
-              <span className="flex-shrink-0 rounded-lg bg-accent-muted p-3 text-accent transition-colors duration-300 group-hover:bg-accent-hover">
-                <card.icon size={22} />
-              </span>
-              <span className="min-w-0">
-                <span className="block font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                  {card.label}
-                </span>
-                <span className="block truncate text-sm font-medium text-foreground">
-                  {card.detail}
-                </span>
-              </span>
-            </motion.a>
-          ))}
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 font-bold">
+          <div className="w-full sm:w-auto">
+            <CopyEmailButton />
+          </div>
+          <TextLink href={personalInfo.linkedin} newTab>
+            LinkedIn
+          </TextLink>
+          <TextLink href={personalInfo.github} newTab>
+            GitHub
+          </TextLink>
+          <TextLink href={personalInfo.cv[locale]} download="CV-Sacha-Amara.pdf">
+            {t.downloadCv}
+          </TextLink>
         </div>
+
+        <footer className="mt-20 flex items-center justify-between gap-4 text-muted">
+          <p>
+            {personalInfo.name}, {personalInfo.location}
+          </p>
+          <TextLink href="#hero">{t.backToTop}</TextLink>
+        </footer>
       </div>
     </section>
   );
