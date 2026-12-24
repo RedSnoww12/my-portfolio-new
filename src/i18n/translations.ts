@@ -77,6 +77,10 @@ const fr = {
   },
   opensInNewTab: "(nouvel onglet)",
   backToTop: "Retour en haut",
+  cv: {
+    pageTitle: "CV de Sacha Amara",
+    back: "Retour au site",
+  },
   notFound: {
     title: "Cette page n’existe pas",
     back: "Retour à l’accueil",
@@ -162,6 +166,10 @@ const en: typeof fr = {
   },
   opensInNewTab: "(new tab)",
   backToTop: "Back to top",
+  cv: {
+    pageTitle: "Sacha Amara’s CV",
+    back: "Back to the site",
+  },
   notFound: {
     title: "This page doesn’t exist",
     back: "Back to home",

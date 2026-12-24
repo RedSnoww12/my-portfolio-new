@@ -11,7 +11,7 @@ npm run lint
 npm run build
 ```
 
-The address of the site is in `src/lib/site.ts`, and `NEXT_PUBLIC_SITE_URL` overrides it.
+The address of the site is in `src/lib/site.ts`, and `NEXT_PUBLIC_SITE_URL` overrides it. The CV prints that address, so update the PDFs when it changes.
 
 ## Update the content
 
@@ -22,10 +22,15 @@ To add a job:
 1. Add it at the top of `experiences`, with a `start` and no `end`.
 2. Give the previous job its `end`.
 3. Add the new id to `usedIn` for each skill it used.
+4. Add its details to `cvEntries` so that it appears on the CV.
 
 The current-job panel, the durations and the skills timeline follow from those dates.
 
 The English version has its own address, `/en`.
+
+## Update the CV
+
+`/cv` lays out the same content on paper, in both languages. After a change, open `/cv?lang=fr` and `/cv?lang=en`, print each to PDF (A4, with background graphics, no headers), and save them as `public/cv-sacha-amara-fr.pdf` and `public/cv-sacha-amara-en.pdf`. `personalInfo.cv` decides which file the download button gives.
 
 ## The ring road
 

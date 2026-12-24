@@ -40,7 +40,8 @@ export const personalInfo = {
   github: "https://github.com/RedSnoww12",
   linkedin: "https://www.linkedin.com/in/sacha-amara-pirollo-77320b1a8/",
   location: "Paris",
-  cv: { fr: "/cv.pdf", en: "/cv.pdf" },
+  /** Printed from the /cv page: see the README. */
+  cv: { fr: "/cv-sacha-amara-fr.pdf", en: "/cv-sacha-amara-en.pdf" },
 };
 
 export const experiences: Engagement[] = [
@@ -264,3 +265,146 @@ export const otherSkills: Localized = {
   fr: "OpenAPI, Kafka, MySQL, SonarQube, l’architecture hexagonale, SOLID, le TDD, Scrum et SAFe",
   en: "OpenAPI, Kafka, MySQL, SonarQube, hexagonal architecture, SOLID, TDD, Scrum and SAFe",
 };
+
+export const cvProfile: Localized = {
+  fr: "Développeur full-stack Java/React avec six ans d’expérience dans l’assurance, le secteur public et la mobilité. Je conçois des API Spring Boot sécurisées (Keycloak, Spring Security) et des interfaces React, et j’interviens sur toute la chaîne de livraison\u00a0: CI/CD, infrastructure as code, observabilité et support de production N3. J’ai notamment remplacé un mécanisme de polling par une architecture événementielle RabbitMQ, et créé des tableaux de bord pour les équipes métier.",
+  en: "Full-stack Java/React developer with six years of experience in insurance, the public sector and mobility. I design secure Spring Boot APIs (Keycloak, Spring Security) and React interfaces, and I work across the whole delivery chain: CI/CD, infrastructure as code, observability and level-3 production support. I replaced a polling mechanism with an event-driven RabbitMQ architecture, and created dashboards for the business teams.",
+};
+
+/** Full detail of the experiences and projects listed on the CV, by id. Only the CV page shows it. */
+export const cvEntries: Record<string, { points: Localized<string[]>; stack: string }> = {
+  interieur: {
+    points: {
+      fr: [
+        "Développement et exploitation de RdvPermis (rendez-vous aux examens du permis de conduire) et de ConSta, dans une équipe de quatre développeurs, un tech lead et un PO, au sein d’un programme SAFe de 150\u00a0personnes.",
+        "Initiative personnelle\u00a0: notification des éditeurs partenaires par RabbitMQ, avec un stream par département, à la place du polling, pour réduire la charge du SI. Conception, réalisation et rédaction de l’ADR.",
+        "API REST\u00a0: validation des entrées, gestion centralisée des erreurs, documentation OpenAPI.",
+        "Sécurité avec Spring Security et Keycloak (OAuth2/OIDC), gestion des rôles par JWT.",
+        "Architecture hexagonale, optimisation des requêtes JPQL.",
+        "Stockage objet S3 avec Ansible et Terraform, pipelines CI/CD avec analyse de sécurité, livraisons hebdomadaires en recette, préprod et prod.",
+        "Tableaux de bord métier et techniques avec Prometheus, Loki et Grafana.",
+        "Pyramide de tests, support de production N3 deux semaines par trimestre.",
+      ],
+      en: [
+        "Building and running RdvPermis (booking service for driving tests) and ConSta, in a team of four developers, a tech lead and a product owner, within a SAFe program of 150\u00a0people.",
+        "Personal initiative: partner notifications over RabbitMQ, with one stream per French department, replacing polling to reduce the load on the system. Design, implementation and architecture decision record.",
+        "REST APIs: input validation, centralized error handling, OpenAPI documentation.",
+        "Security with Spring Security and Keycloak (OAuth2/OIDC), role management with JWT.",
+        "Hexagonal architecture, JPQL query optimization.",
+        "S3 object storage with Ansible and Terraform, CI/CD pipelines with security scanning, weekly releases to staging, pre-production and production.",
+        "Business and technical dashboards with Prometheus, Loki and Grafana.",
+        "Test pyramid, level-3 production support two weeks per quarter.",
+      ],
+    },
+    stack:
+      "Java, TypeScript, Spring Boot, Spring Security, Keycloak, RabbitMQ, JPQL, React, Vite, Vitest, JUnit, Mockito, Testcontainers, Docker, GitLab CI, Checkmarx, Ansible, Terraform, S3, Prometheus, Loki, Grafana",
+  },
+  axa: {
+    points: {
+      fr: [
+        "Refonte des parcours de souscription en ligne avec React\u00a018, Java\u00a021 et Spring Boot.",
+        "Déploiement d’applications conteneurisées sur OpenShift (CaaS).",
+        "Tests BDD avec Gherkin, développement piloté par les tests (TDD), principes SOLID.",
+        "Équipe Scrum\u00a0: rédaction des user stories, planification des sprints, suivi des cérémonies.",
+      ],
+      en: [
+        "Worked on rebuilding the online insurance purchase journeys with React\u00a018, Java\u00a021 and Spring Boot.",
+        "Deployed containerized applications on OpenShift (CaaS).",
+        "BDD tests with Gherkin, test-driven development (TDD), SOLID principles.",
+        "Scrum team: writing user stories, planning sprints, taking part in ceremonies.",
+      ],
+    },
+    stack: "Java 17 → 21, TypeScript, Spring Boot, React 18, JUnit, Mockito, Gherkin, Docker, OpenShift",
+  },
+  semeru: {
+    points: {
+      fr: [
+        "Refonte d’un logiciel d’hypervision du périphérique parisien\u00a0: migration d’un monolithe vers des microservices Spring Boot, avec une interface Angular.",
+        "Développement d’un microservice d’intégration en temps réel des données du radar de voie réservée, en architecture événementielle (RabbitMQ).",
+      ],
+      en: [
+        "Worked on rebuilding monitoring software for the Paris ring road, from a monolith to Spring Boot microservices with an Angular interface.",
+        "Built a microservice that ingests data from the reserved-lane radar in real time, on an event-driven architecture (RabbitMQ).",
+      ],
+    },
+    stack: "Java 11 → 17, TypeScript, Spring Boot, REST, RabbitMQ, Angular, JUnit, Mockito, Docker",
+  },
+  mycloseshop: {
+    points: {
+      fr: [
+        "Application mobile de prise de rendez-vous, développée à cinq (deux développeurs front, trois back).",
+        "Lead technique du back-end et de l’infrastructure\u00a0: choix d’architecture, revues de code, répartition des tâches.",
+        "Microservices Spring Boot, API REST sécurisées (Spring Security, JWT), découverte de services avec Eureka.",
+        "PostgreSQL avec Hibernate/JPA, migrations versionnées avec Flyway, déploiement sur AKS (Azure Kubernetes Service).",
+        "Envoi asynchrone des e-mails de rendez-vous, de confirmation et de paiement par RabbitMQ.",
+      ],
+      en: [
+        "Mobile app for booking appointments, built by five developers (two front-end, three back-end).",
+        "Technical lead for the back end and infrastructure: architecture choices, code reviews, task allocation.",
+        "Spring Boot microservices, REST APIs secured with Spring Security and JWT, service discovery with Eureka.",
+        "PostgreSQL with Hibernate/JPA, versioned migrations with Flyway, deployed on AKS (Azure Kubernetes Service).",
+        "Asynchronous booking, confirmation and payment e-mails over RabbitMQ.",
+      ],
+    },
+    stack:
+      "Java 21, TypeScript, Spring Boot, Spring Security, JWT, JPA, PostgreSQL, Flyway, Eureka, RabbitMQ, AKS, React Native",
+  },
+};
+
+export const cvSkills: { label: Localized; items: Localized }[] = [
+  {
+    label: { fr: "Langages", en: "Languages" },
+    items: { fr: "Java 21, TypeScript, SQL", en: "Java 21, TypeScript, SQL" },
+  },
+  {
+    label: { fr: "Back-end", en: "Back end" },
+    items: {
+      fr: "Spring Boot, Spring Security, Hibernate/JPA, API REST, OpenAPI",
+      en: "Spring Boot, Spring Security, Hibernate/JPA, REST APIs, OpenAPI",
+    },
+  },
+  {
+    label: { fr: "Front-end", en: "Front end" },
+    items: {
+      fr: "React 19, React Native, Angular, HTML et CSS",
+      en: "React 19, React Native, Angular, HTML and CSS",
+    },
+  },
+  {
+    label: { fr: "Messaging", en: "Messaging" },
+    items: { fr: "RabbitMQ (streams), Kafka", en: "RabbitMQ (streams), Kafka" },
+  },
+  {
+    label: { fr: "Sécurité", en: "Security" },
+    items: {
+      fr: "Keycloak (OAuth2/OIDC), JWT, Checkmarx",
+      en: "Keycloak (OAuth2/OIDC), JWT, Checkmarx",
+    },
+  },
+  {
+    label: { fr: "DevOps", en: "DevOps" },
+    items: {
+      fr: "GitLab CI, Docker, OpenShift, Kubernetes, Ansible, Terraform",
+      en: "GitLab CI, Docker, OpenShift, Kubernetes, Ansible, Terraform",
+    },
+  },
+  {
+    label: { fr: "Observabilité", en: "Observability" },
+    items: { fr: "Prometheus, Loki, Grafana", en: "Prometheus, Loki, Grafana" },
+  },
+  {
+    label: { fr: "Données", en: "Data" },
+    items: { fr: "PostgreSQL, MySQL, Flyway", en: "PostgreSQL, MySQL, Flyway" },
+  },
+  {
+    label: { fr: "Qualité", en: "Quality" },
+    items: {
+      fr: "TDD, BDD (Gherkin), SonarQube, architecture hexagonale, SOLID",
+      en: "TDD, BDD (Gherkin), SonarQube, hexagonal architecture, SOLID",
+    },
+  },
+  {
+    label: { fr: "Méthodes", en: "Methods" },
+    items: { fr: "Scrum, SAFe", en: "Scrum, SAFe" },
+  },
+];
