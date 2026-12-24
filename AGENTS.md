@@ -3,13 +3,13 @@
 ## Project Overview
 
 Personal portfolio website for Sacha AMARA — Full-Stack Java/React & DevOps developer.
-Single-page app deployed on Vercel at `https://sacha-amara.dev`.
+Single-page app deployed on Vercel at `https://my-portfolio-new-zeta-six.vercel.app` (set in `src/lib/site.ts`).
 
 ## Tech Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict mode)
 - **Tailwind CSS v4** with CSS custom properties for theming
-- **Framer Motion** for animations
+- **Framer Motion** for the moving traffic in the hero
 - **Lucide React** for icons
 - **Vercel Analytics** for tracking
 
@@ -67,12 +67,12 @@ Always run `npm run build` before considering work done — it catches type erro
 
 ### Animations
 
-- Framer Motion for all animations — do not use CSS animations or transitions for component-level motion
-- Entrance pattern: `initial={{ opacity: 0, y: 20 }}` → `animate={{ opacity: 1, y: 0 }}`
-- Scroll reveals: `whileInView` with `viewport={{ once: true }}`
-- Stagger children: `delay: index * 0.15`
-- Hover lift: `whileHover={{ y: -4 }}`
-- Use the `<ScrollReveal>` wrapper component for section-level reveal animations
+- The traffic in the hero is the only animation. Do not add entrance fades, scroll reveals, staggered lists or hover lifts
+- Hover, focus and selected states change instantly, with no transition
+- Anything that moves on its own has a pause button, stops off screen, and starts paused when the visitor prefers reduced motion
+- For reduced motion, use `usePrefersReducedMotion()` from `@/lib/reducedMotion`; Framer Motion's own hook can break hydration
+- From Framer Motion, use only `useInView`, `frame` and `cancelFrame`, not `motion` components
+- The design rules behind this are in `DESIGN.md`
 
 ### State Management
 
@@ -110,7 +110,7 @@ Always run `npm run build` before considering work done — it catches type erro
 
 - Root metadata defined in `src/app/layout.tsx`
 - `robots.ts` and `sitemap.ts` generate SEO files automatically
-- `NEXT_PUBLIC_SITE_URL` env var sets the canonical base URL
+- The canonical base URL comes from `src/lib/site.ts`; the `NEXT_PUBLIC_SITE_URL` env var overrides it
 
 ## PR & Commit Guidelines
 
