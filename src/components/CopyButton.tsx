@@ -2,19 +2,24 @@
 
 import { useState } from "react";
 import { Check, Copy, X } from "lucide-react";
-import { personalInfo } from "@/data/resume";
-import { useLocale } from "@/i18n/LocaleProvider";
 
 const icons = { copy: Copy, copied: Check, copyFailed: X };
 
-export default function CopyEmailButton() {
-  const { t } = useLocale();
+interface CopyButtonProps {
+  text: string;
+  /** What the button says before and after a click. */
+  labels: Record<keyof typeof icons, string>;
+  /** Colours, for the background the button stands on. */
+  className: string;
+}
+
+export default function CopyButton({ text, labels, className }: CopyButtonProps) {
   const [state, setState] = useState<keyof typeof icons>("copy");
   const Icon = icons[state];
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(personalInfo.email);
+      await navigator.clipboard.writeText(text);
       setState("copied");
     } catch {
       setState("copyFailed");
@@ -27,13 +32,13 @@ export default function CopyEmailButton() {
       <button
         type="button"
         onClick={copy}
-        className="flex min-h-12 cursor-pointer items-center gap-3 rounded-full bg-accent-foreground px-6 text-accent outline-accent-foreground hover:opacity-85"
+        className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-full px-6 ${className}`}
       >
         <Icon size={18} />
-        <span className="trim-label">{t.contact[state]}</span>
+        <span className="trim-label">{labels[state]}</span>
       </button>
       <span role="status" className="sr-only">
-        {state !== "copy" && t.contact[state]}
+        {state !== "copy" && labels[state]}
       </span>
     </>
   );

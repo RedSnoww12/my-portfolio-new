@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { personalInfo } from "@/data/resume";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { gamePath } from "@/lib/site";
+import IconButton from "@/components/IconButton";
+import LocaleButton from "@/components/LocaleButton";
 import RingMark from "@/components/RingMark";
+import ThemeButton from "@/components/ThemeButton";
 import { useTheme } from "@/components/ThemeProvider";
 
 const sections = ["experience", "projects", "skills", "education", "contact"] as const;
@@ -13,7 +18,7 @@ type SectionId = (typeof sections)[number];
 
 export default function Header() {
   const { theme, toggle } = useTheme();
-  const { locale, t, toggleLocale } = useLocale();
+  const { locale, t } = useLocale();
   const [current, setCurrent] = useState<SectionId | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
@@ -39,8 +44,9 @@ export default function Header() {
   const closeMenu = () => menuRef.current?.hidePopover();
   const themeLabel = theme === "dark" ? t.theme.light : t.theme.dark;
   const ThemeIcon = theme === "dark" ? Sun : Moon;
-  const iconButton =
-    "size-11 shrink-0 cursor-pointer place-items-center rounded-full font-bold hover:bg-card";
+  const menuItem = "flex min-h-16 items-center text-headline";
+  const tab =
+    "flex min-h-11 items-center px-2 decoration-3 underline-offset-8 hover:underline aria-current:underline lg:px-4";
 
   return (
     <header className="sticky top-0 z-50 bg-background print:hidden">
@@ -66,48 +72,42 @@ export default function Header() {
             {sections.map((id) => {
               const isContact = id === "contact";
               return (
-                <li key={id} className={isContact ? "mx-2 lg:ml-3" : "hidden md:block"}>
-                  <a
-                    href={`#${id}`}
-                    aria-current={current === id ? "true" : undefined}
-                    className={
-                      isContact
-                        ? "flex min-h-11 items-center rounded-full bg-card px-4 font-bold hover:bg-accent hover:text-accent-foreground"
-                        : "flex min-h-11 items-center px-2 decoration-3 underline-offset-8 hover:underline aria-current:underline lg:px-4"
-                    }
-                  >
-                    <span className="trim-label">{t.nav[id]}</span>
-                  </a>
-                </li>
+                <Fragment key={id}>
+                  {isContact && (
+                    <li className="hidden md:block">
+                      <Link href={gamePath[locale]} prefetch={false} className={tab}>
+                        <span className="trim-label">{t.nav.game}</span>
+                      </Link>
+                    </li>
+                  )}
+                  <li className={isContact ? "mx-2 lg:ml-3" : "hidden md:block"}>
+                    <a
+                      href={`#${id}`}
+                      aria-current={current === id ? "true" : undefined}
+                      className={
+                        isContact
+                          ? "flex min-h-11 items-center rounded-full bg-card px-4 font-bold hover:bg-accent hover:text-accent-foreground"
+                          : tab
+                      }
+                    >
+                      <span className="trim-label">{t.nav[id]}</span>
+                    </a>
+                  </li>
+                </Fragment>
               );
             })}
           </ul>
         </nav>
 
-        <button
-          type="button"
-          onClick={toggleLocale}
-          aria-label={t.switchLocale}
-          className={`grid ${iconButton}`}
-        >
-          <span className="trim-label">{locale === "fr" ? "EN" : "FR"}</span>
-        </button>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={themeLabel}
-          className={`hidden md:grid ${iconButton}`}
-        >
-          <ThemeIcon size={20} />
-        </button>
-        <button
-          type="button"
+        <LocaleButton />
+        <ThemeButton className="hidden md:grid" />
+        <IconButton
           popoverTarget="menu"
-          aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
-          className={`-mr-2.5 grid md:hidden ${iconButton}`}
+          label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+          className="-mr-2.5 grid md:hidden"
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        </IconButton>
       </div>
 
       {/* "hidden" keeps it closed in browsers that do not know popovers, such as Safari 16. */}
@@ -121,15 +121,20 @@ export default function Header() {
       >
         <ul>
           {sections.map((id) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                onClick={closeMenu}
-                className="flex min-h-16 items-center text-headline"
-              >
-                {t.nav[id]}
-              </a>
-            </li>
+            <Fragment key={id}>
+              {id === "contact" && (
+                <li>
+                  <Link href={gamePath[locale]} prefetch={false} className={menuItem}>
+                    {t.nav.game}
+                  </Link>
+                </li>
+              )}
+              <li>
+                <a href={`#${id}`} onClick={closeMenu} className={menuItem}>
+                  {t.nav[id]}
+                </a>
+              </li>
+            </Fragment>
           ))}
         </ul>
         <button

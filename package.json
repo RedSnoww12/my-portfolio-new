@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:road": "node scripts/check-road.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

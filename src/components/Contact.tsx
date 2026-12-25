@@ -2,7 +2,7 @@
 
 import { personalInfo } from "@/data/resume";
 import { useLocale } from "@/i18n/LocaleProvider";
-import CopyEmailButton from "@/components/CopyEmailButton";
+import CopyButton from "@/components/CopyButton";
 import TextLink from "@/components/TextLink";
 
 export default function Contact() {
@@ -26,7 +26,11 @@ export default function Contact() {
 
         <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 font-bold">
           <div className="w-full sm:w-auto">
-            <CopyEmailButton />
+            <CopyButton
+              text={personalInfo.email}
+              labels={t.contact}
+              className="bg-accent-foreground text-accent outline-accent-foreground hover:opacity-85"
+            />
           </div>
           <TextLink href={personalInfo.linkedin} newTab>
             LinkedIn

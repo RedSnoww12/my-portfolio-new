@@ -39,7 +39,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={overpass.variable} suppressHydrationWarning>
+    <html
+      lang="fr"
+      className={overpass.variable}
+      // Smooth scrolling is for the sections of a page, not for going from one page to another.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyStoredTheme }} />
         <script

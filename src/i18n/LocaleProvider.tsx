@@ -9,7 +9,9 @@ import {
 } from "react";
 import translations, { type Locale, type Translations } from "@/i18n/translations";
 import { createPreference } from "@/lib/preference";
-import { homePath } from "@/lib/site";
+import { gamePath, homePath } from "@/lib/site";
+
+const translatedPaths: Record<Locale, string>[] = [homePath, gamePath];
 
 const localePreference = createPreference<Locale>("locale", ["fr", "en"]);
 
@@ -28,17 +30,17 @@ export const useLocale = () => useContext(LocaleContext);
 /** The address wins over the stored preference, so that a link opens in the language it was sent in. */
 function readLocale(): Locale {
   const { pathname, search } = window.location;
-  if (pathname === homePath.en) return "en";
+  if (translatedPaths.some(({ en }) => en === pathname)) return "en";
 
   const requested = new URLSearchParams(search).get("lang");
   return requested === "fr" || requested === "en" ? requested : localePreference.get();
 }
 
-/** The current page in another language: its own path for the home page, "?lang" elsewhere. */
+/** The current page in another language: its other path if it has one, "?lang" elsewhere. */
 function addressIn(locale: Locale) {
   const { pathname, hash } = window.location;
-  const isHome = Object.values(homePath).includes(pathname);
-  return (isHome ? homePath[locale] : `${pathname}?lang=${locale}`) + hash;
+  const paths = translatedPaths.find((path) => Object.values(path).includes(pathname));
+  return (paths ? paths[locale] : `${pathname}?lang=${locale}`) + hash;
 }
 
 interface LocaleProviderProps {
@@ -67,9 +69,8 @@ export default function LocaleProvider({ initialLocale, children }: LocaleProvid
 
   return (
     <LocaleContext.Provider value={{ locale, t: translations[locale], toggleLocale }}>
-      <div lang={locale} className="contents">
-        {children}
-      </div>
+      {/* Needs a box of its own: when the page changes, the router scrolls to it. */}
+      <div lang={locale}>{children}</div>
     </LocaleContext.Provider>
   );
 }

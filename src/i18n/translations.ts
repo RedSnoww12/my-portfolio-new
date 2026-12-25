@@ -10,6 +10,7 @@ const fr = {
     skills: "Compétences",
     education: "Formation",
     contact: "Contact",
+    game: "Jeu",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
   },
@@ -36,6 +37,7 @@ const fr = {
     legend: "Trafic avant ou après le changement",
     pause: "Mettre le trafic en pause",
     play: "Lancer le trafic",
+    drive: "Jouer\u00a0: 90\u00a0secondes au volant",
   },
   comparison: {
     title: "Une minute, vue du serveur",
@@ -80,6 +82,66 @@ const fr = {
     title: "Cette page n’existe pas",
     back: "Retour à l’accueil",
   },
+  game: {
+    pageTitle: "Faites le tour de mon CV, un jeu de Sacha Amara",
+    pageDescription:
+      "Un jeu de 90\u00a0secondes\u00a0: passez le permis sur le périphérique parisien, à travers mes postes et mes projets.",
+    title: "Faites le tour de mon CV",
+    lead: "Un jeu de 90\u00a0secondes\u00a0: vous passez le permis porte de la Chapelle, et votre tour de périphérique traverse mes postes et mes projets.",
+    code: "Code",
+    conduct: "Conduite",
+    codeGoal: (toPass: number, total: number) =>
+      `Ramassez ${toPass}\u00a0panneaux blancs sur ${total}.`,
+    conductGoal: (toPass: number, total: number) =>
+      `Gardez ${toPass}\u00a0points sur ${total}.`,
+    start: { go: "Démarrer", slower: "Démarrer moins vite", faster: "Démarrer plus vite" },
+    resume: { go: "Reprendre", slower: "Reprendre moins vite", faster: "Reprendre plus vite" },
+    replay: { go: "Rejouer", slower: "Rejouer moins vite", faster: "Rejouer plus vite" },
+    keys: "Flèches gauche et droite pour changer de voie, Espace pour la pause.",
+    touch: "Touchez la gauche ou la droite de l’écran pour changer de voie.",
+    area: "Le jeu",
+    canvas: "La route vue depuis l’arrière de la voiture",
+    left: "Se décaler d’une voie à gauche",
+    right: "Se décaler d’une voie à droite",
+    soundOn: "Activer le son",
+    soundOff: "Couper le son",
+    pause: "Pause",
+    restart: "Recommencer",
+    quit: "Quitter le jeu",
+    drivingSchool: "AUTO-ÉCOLE",
+    monolith: "MONOLITHE",
+    today: "Aujourd’hui",
+    project: "projet",
+    insured: "Assuré\u00a0: le prochain choc est couvert",
+    missedGate: "Raté\u00a0: pas d’assurance cette fois",
+    released: "Le serveur prévient\u00a0: plus personne ne demande",
+    flashed: (points: number) => `Flashé sur la voie réservée\u00a0: −${points}\u00a0point`,
+    crashed: (points: number) => `Accrochage\u00a0: −${points}\u00a0points`,
+    covered: "Accrochage couvert par l’assurance",
+    passed: "Permis obtenu",
+    failed: "Tour bouclé",
+    perfect: "Sans-faute\u00a0: tous les panneaux, et pas un point perdu.",
+    bothPassed: "Reçu au code et à la conduite.",
+    missing: (signs: number, points: number) => {
+      const code = `${signs}\u00a0${signs > 1 ? "panneaux" : "panneau"} au code`;
+      const conduct = `${points}\u00a0${points > 1 ? "points" : "point"} à la conduite`;
+      return `Pour le permis, il manquait ${[signs && code, points && conduct].filter(Boolean).join(" et ")}.`;
+    },
+    newBest: "C’est votre meilleur résultat.",
+    best: (code: string, conduct: string) => `Votre meilleur résultat\u00a0: ${code} et ${conduct}.`,
+    copy: "Copier mon résultat",
+    copied: "Résultat copié",
+    copyFailed: "Copie impossible",
+    share: (code: string, conduct: string) =>
+      `J’ai fait le tour du CV de Sacha Amara au volant\u00a0: ${code} au code, ${conduct} à la conduite. À vous\u00a0?`,
+    truth: "Ce qui est vrai dans ce jeu",
+    truthLink: "Lire ce qui est vrai",
+    truthLead:
+      "Chaque règle vient de ce que j’ai fait à cette étape. Au vrai permis aussi, il faut 35\u00a0bonnes réponses sur 40 au code, puis 20\u00a0points sur 31 à la conduite. Mais là, rouler sur une voie réservée suffit pour échouer.",
+    collected: "Ramassé",
+    missed: "Manqué",
+    readMore: "Lire cette étape du CV",
+  },
 };
 
 const en: typeof fr = {
@@ -94,6 +156,7 @@ const en: typeof fr = {
     skills: "Skills",
     education: "Education",
     contact: "Contact",
+    game: "Game",
     openMenu: "Open the menu",
     closeMenu: "Close the menu",
   },
@@ -120,6 +183,7 @@ const en: typeof fr = {
     legend: "Traffic before or after the change",
     pause: "Pause the traffic",
     play: "Start the traffic",
+    drive: "Play: 90\u00a0seconds at the wheel",
   },
   comparison: {
     title: "One minute, as the server sees it",
@@ -163,6 +227,64 @@ const en: typeof fr = {
   notFound: {
     title: "This page doesn’t exist",
     back: "Back to home",
+  },
+  game: {
+    pageTitle: "Take my CV for a spin, a game by Sacha Amara",
+    pageDescription:
+      "A 90-second game: take a driving test on the Paris ring road, through my jobs and projects.",
+    title: "Take my CV for a spin",
+    lead: "A 90-second game: you take a driving test at Porte de la Chapelle, and your lap of the Paris ring road goes through my jobs and projects.",
+    code: "Code",
+    conduct: "Driving",
+    codeGoal: (toPass, total) => `Pick up ${toPass} of the ${total}\u00a0white signs.`,
+    conductGoal: (toPass, total) => `Keep ${toPass} of your ${total}\u00a0points.`,
+    start: { go: "Start driving", slower: "Start slower", faster: "Start faster" },
+    resume: { go: "Resume", slower: "Resume slower", faster: "Resume faster" },
+    replay: { go: "Play again", slower: "Play slower", faster: "Play faster" },
+    keys: "Left and right arrows to change lanes, Space to pause.",
+    touch: "Tap the left or right of the screen to change lanes.",
+    area: "The game",
+    canvas: "The road, seen from behind the car",
+    left: "Move one lane left",
+    right: "Move one lane right",
+    soundOn: "Turn the sound on",
+    soundOff: "Turn the sound off",
+    pause: "Pause",
+    restart: "Start again",
+    quit: "Leave the game",
+    drivingSchool: "DRIVING SCHOOL",
+    monolith: "MONOLITH",
+    today: "Today",
+    project: "project",
+    insured: "Insured: the next crash is covered",
+    missedGate: "Missed: no insurance this time",
+    released: "The server tells them: nobody needs to ask",
+    flashed: (points) => `Caught in the reserved lane: −${points}\u00a0point`,
+    crashed: (points) => `Crash: −${points}\u00a0points`,
+    covered: "Crash covered by the insurance",
+    passed: "You passed",
+    failed: "You made it round",
+    perfect: "A perfect run: every sign, and not a point lost.",
+    bothPassed: "Passed on both code and driving.",
+    missing: (signs, points) => {
+      const code = `${signs}\u00a0${signs > 1 ? "signs" : "sign"} for the code`;
+      const conduct = `${points}\u00a0${points > 1 ? "points" : "point"} for the driving`;
+      return `For the licence, you were short of ${[signs && code, points && conduct].filter(Boolean).join(" and ")}.`;
+    },
+    newBest: "That is your best result.",
+    best: (code, conduct) => `Your best result: ${code} and ${conduct}.`,
+    copy: "Copy my result",
+    copied: "Result copied",
+    copyFailed: "Could not copy",
+    share: (code, conduct) =>
+      `I drove round Sacha Amara’s CV: ${code} for the code, ${conduct} for the driving. Your turn?`,
+    truth: "What is true in this game",
+    truthLink: "Read what is true",
+    truthLead:
+      "Every rule comes from what I did at that stage. The real French test also takes 35\u00a0right answers out of 40 in the theory part, called “le code”, then 20\u00a0points out of 31 on the road. But there, driving in a reserved lane is enough to fail.",
+    collected: "Picked up",
+    missed: "Missed",
+    readMore: "Read this part of the CV",
   },
 };
 

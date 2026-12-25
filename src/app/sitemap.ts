@@ -1,14 +1,21 @@
 import type { MetadataRoute } from "next";
-import { homePath, siteUrl } from "@/lib/site";
+import { gamePath, homePath, siteUrl } from "@/lib/site";
+
+const address = (path: string) => (siteUrl + path).replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = { fr: siteUrl, en: siteUrl + homePath.en };
+  return [
+    { path: homePath, priority: 1 },
+    { path: gamePath, priority: 0.5 },
+  ].flatMap(({ path, priority }) => {
+    const languages = { fr: address(path.fr), en: address(path.en) };
 
-  return Object.values(languages).map((url) => ({
-    url,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 1,
-    alternates: { languages },
-  }));
+    return Object.values(languages).map((url) => ({
+      url,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: { languages },
+    }));
+  });
 }

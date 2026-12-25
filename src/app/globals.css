@@ -18,6 +18,10 @@
   --alert: #c71336;
   --lane-blue: #8fbcf0;
   --lane-green: #83d6a0;
+  --marking: #fbf5f6;
+  --marking-ink: #222229;
+  --traffic: #26262a;
+  --traffic-mark: #fab8bf;
 }
 
 html.light {
@@ -33,6 +37,8 @@ html.light {
   --alert: #ff515a;
   --lane-blue: #3a69b0;
   --lane-green: #1f7a4a;
+  --traffic: #8f696d;
+  --traffic-mark: #fcc6cb;
 }
 
 @theme inline {

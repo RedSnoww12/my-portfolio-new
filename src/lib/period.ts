@@ -19,6 +19,8 @@ export function formatPeriod({ start, end }: Dates, locale: Locale, t: Translati
   return t.period.range(formatDate(start, locale), formatDate(end, locale));
 }
 
+export const startYear = ({ start }: Dates) => start.slice(0, 4);
+
 /** Counted from year 0. A bare year stands for its January. */
 function toMonths(date: string) {
   const [year, month = 1] = date.split("-").map(Number);

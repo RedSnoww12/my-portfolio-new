@@ -1,4 +1,4 @@
-import { homeMetadata } from "@/lib/homeMetadata";
+import { homeMetadata } from "@/lib/metadata";
 import Home from "@/components/Home";
 
 export const metadata = homeMetadata("fr");

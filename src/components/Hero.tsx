@@ -5,6 +5,7 @@ import { useInView } from "framer-motion";
 import { personalInfo } from "@/data/resume";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { usePrefersReducedMotion } from "@/lib/reducedMotion";
+import { gamePath } from "@/lib/site";
 import type { TrafficMode } from "@/lib/traffic";
 import RingRoad from "@/components/RingRoad";
 import TextLink from "@/components/TextLink";
@@ -74,13 +75,14 @@ export default function Hero() {
           <RingRoad mode={mode} paused={paused} />
         </div>
 
-        <div className="translate-x-[3%] translate-y-[5%] place-self-center [grid-area:ring] lg:translate-none lg:place-self-start lg:[grid-area:controls]">
+        <div className="flex translate-x-[3%] translate-y-[5%] flex-col items-center gap-1 place-self-center font-bold [grid-area:ring] lg:translate-none lg:items-start lg:place-self-start lg:[grid-area:controls]">
           <TrafficControls
             mode={mode}
             onModeChange={setChosenMode}
             paused={paused}
             onPausedChange={setPausedByVisitor}
           />
+          <TextLink href={gamePath[locale]}>{t.traffic.drive}</TextLink>
         </div>
       </div>
     </section>

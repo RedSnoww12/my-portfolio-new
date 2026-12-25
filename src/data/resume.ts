@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/translations";
 
-type Localized<T = string> = Record<Locale, T>;
+export type Localized<T = string> = Record<Locale, T>;
 
 export interface Engagement {
   id: string;
@@ -111,7 +111,7 @@ export const experiences: Engagement[] = [
         "In the Scrum team, I wrote user stories and took part in sprint planning.",
       ],
     },
-    stack: ["Java 17 → 21", "TypeScript", "Spring Boot", "React 18", "Gherkin", "Docker", "OpenShift"],
+    stack: ["Java 17\u00a0→\u00a021", "TypeScript", "Spring Boot", "React 18", "Gherkin", "Docker", "OpenShift"],
   },
   {
     id: "semeru",
@@ -134,7 +134,7 @@ export const experiences: Engagement[] = [
       ],
     },
     figure: "ringRoad",
-    stack: ["Java 11 → 17", "TypeScript", "Spring Boot", "RabbitMQ", "Angular", "Docker"],
+    stack: ["Java 11\u00a0→\u00a017", "TypeScript", "Spring Boot", "RabbitMQ", "Angular", "Docker"],
   },
 ];
 
