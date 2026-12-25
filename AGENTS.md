@@ -19,9 +19,10 @@ Single-page app deployed on Vercel at `https://my-portfolio-new-zeta-six.vercel.
 src/
 ├── app/           # Next.js App Router (layout, page, globals.css, SEO files)
 ├── components/    # All React components (one per file, PascalCase)
-├── data/          # Typed data objects (resume.ts)
-└── i18n/          # Custom i18n (LocaleProvider + translations)
-public/            # Static assets (cv.pdf, SVGs)
+├── data/          # Typed data objects (resume.ts, ringRoad.ts)
+├── i18n/          # Custom i18n (LocaleProvider + translations)
+└── lib/           # Site address, metadata, dates, preferences, traffic simulation
+public/            # CV files (PDF)
 ```
 
 ## Build & Dev Commands
@@ -40,7 +41,7 @@ Always run `npm run build` before considering work done — it catches type erro
 ### Imports
 
 - Always use absolute imports with the `@/` alias (e.g. `@/components/Header`). Never use relative imports.
-- Group order: React/Next.js → external libraries (framer-motion, lucide-react) → internal modules (`@/data`, `@/i18n`, `@/components`)
+- Group order: React/Next.js → external libraries (framer-motion, lucide-react) → internal modules (`@/data`, `@/i18n`, `@/lib`, `@/components`)
 
 ### Components
 
@@ -50,7 +51,7 @@ Always run `npm run build` before considering work done — it catches type erro
 - Semantic HTML tags: `<section>`, `<nav>`, `<header>`, `<main>`, `<footer>`
 - Section containers follow this pattern:
   ```tsx
-  <section id="section-name" className="px-4 py-24 sm:px-6">
+  <section id="section-name" className="px-4 py-24 sm:px-6 lg:px-12">
     <div className="mx-auto max-w-6xl">
       {/* content */}
     </div>
@@ -108,7 +109,8 @@ Always run `npm run build` before considering work done — it catches type erro
 
 ## SEO & Metadata
 
-- Root metadata defined in `src/app/layout.tsx`
+- Home page metadata, for both languages, is in `src/lib/homeMetadata.ts`; `src/app/layout.tsx` holds the base URL and the structured data
+- Page titles are rendered as `<title>` by the components, so that they follow the language switch
 - `robots.ts` and `sitemap.ts` generate SEO files automatically
 - The canonical base URL comes from `src/lib/site.ts`; the `NEXT_PUBLIC_SITE_URL` env var overrides it
 
