@@ -19,19 +19,25 @@ export function formatPeriod({ start, end }: Dates, locale: Locale, t: Translati
   return t.period.range(formatDate(start, locale), formatDate(end, locale));
 }
 
-/** "2025-09" becomes 2025.67. */
-export function toDecimalYear(date: string) {
+/** Counted from year 0. A bare year stands for its January. */
+function toMonths(date: string) {
   const [year, month = 1] = date.split("-").map(Number);
-  return year + (month - 1) / 12;
-}
-
-/** Start and end as decimal years. A bare end year counts in full. */
-export function toSpan({ start, end }: Dates, today: string) {
-  const last = end ?? today;
-  return { from: toDecimalYear(start), to: toDecimalYear(last) + (isYear(last) ? 1 : 0) };
+  return year * 12 + month - 1;
 }
 
 export function formatTenure({ start, end }: Dates, t: Translations) {
   if (!end) return t.period.now;
-  return t.period.years(Math.round(toDecimalYear(end) - toDecimalYear(start)));
+  return t.period.years(Math.round((toMonths(end) - toMonths(start)) / 12));
+}
+
+/** Full years covered by the periods. Months they share count once, and a bare end year counts whole. */
+export function countYears(periods: Dates[], today: string) {
+  const covered = new Set(
+    periods.flatMap(({ start, end = today }) => {
+      const from = toMonths(start);
+      const to = toMonths(end) + (isYear(end) ? 12 : 0);
+      return Array.from({ length: to - from }, (_, index) => from + index);
+    }),
+  );
+  return Math.floor(covered.size / 12);
 }

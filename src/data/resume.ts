@@ -5,8 +5,6 @@ type Localized<T = string> = Record<Locale, T>;
 export interface Engagement {
   id: string;
   name: Localized;
-  /** For the skills timeline, where the full name does not fit. */
-  shortName?: Localized;
   role: Localized;
   /** "YYYY-MM", or "YYYY" when the month is not known. */
   start: string;
@@ -48,7 +46,6 @@ export const experiences: Engagement[] = [
   {
     id: "interieur",
     name: { fr: "Ministère de l’Intérieur", en: "French Ministry of the Interior" },
-    shortName: { fr: "Intérieur", en: "Interior" },
     role: {
       fr: "Développeur full-stack Java/React et DevOps",
       en: "Full-stack Java/React and DevOps developer",
@@ -94,7 +91,6 @@ export const experiences: Engagement[] = [
   {
     id: "axa",
     name: { fr: "AXA France", en: "AXA France" },
-    shortName: { fr: "AXA", en: "AXA" },
     role: {
       fr: "Développeur full-stack Java/React",
       en: "Full-stack Java/React developer",
@@ -233,32 +229,52 @@ export const programmingLanguages: Localized = {
 
 export interface Skill {
   name: string;
-  /** Ids of the experiences and projects where it was used. */
+  /** Ids of the experiences and projects where it was used. The years are counted from their dates. */
   usedIn: string[];
 }
 
-/** Still in use first, then by length of use. */
-export const skills: Skill[] = [
-  { name: "Java", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
-  { name: "TypeScript", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
-  { name: "Spring Boot", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
-  { name: "Docker", usedIn: ["semeru", "axa", "interieur", "quantum-motors"] },
-  { name: "JUnit, Mockito", usedIn: ["semeru", "axa", "interieur"] },
-  { name: "React", usedIn: ["axa", "interieur"] },
-  { name: "RabbitMQ", usedIn: ["semeru", "interieur", "mycloseshop"] },
-  { name: "Spring Security", usedIn: ["interieur", "mycloseshop"] },
-  { name: "Hibernate/JPA", usedIn: ["interieur", "mycloseshop"] },
-  { name: "GitLab CI", usedIn: ["interieur", "quantum-motors"] },
-  { name: "Ansible", usedIn: ["interieur", "quantum-motors"] },
-  { name: "Prometheus, Grafana, Loki", usedIn: ["interieur", "quantum-motors"] },
-  { name: "Keycloak", usedIn: ["interieur"] },
-  { name: "Terraform", usedIn: ["interieur"] },
-  { name: "Kubernetes", usedIn: ["mycloseshop", "quantum-motors"] },
-  { name: "PostgreSQL, Flyway", usedIn: ["mycloseshop"] },
-  { name: "React Native", usedIn: ["mycloseshop"] },
-  { name: "OpenShift", usedIn: ["axa"] },
-  { name: "Gherkin", usedIn: ["axa"] },
-  { name: "Angular", usedIn: ["semeru"] },
+export const skillFields: { name: Localized; skills: Skill[] }[] = [
+  {
+    name: { fr: "Back-end", en: "Back end" },
+    skills: [
+      { name: "Java", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
+      { name: "Spring Boot", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
+      { name: "RabbitMQ", usedIn: ["semeru", "interieur", "mycloseshop"] },
+      { name: "Spring Security", usedIn: ["interieur", "mycloseshop"] },
+      { name: "Hibernate/JPA", usedIn: ["interieur", "mycloseshop"] },
+      { name: "PostgreSQL, Flyway", usedIn: ["mycloseshop"] },
+      { name: "Keycloak", usedIn: ["interieur"] },
+    ],
+  },
+  {
+    name: { fr: "Front-end", en: "Front end" },
+    skills: [
+      { name: "TypeScript", usedIn: ["semeru", "axa", "interieur", "mycloseshop"] },
+      { name: "React", usedIn: ["axa", "interieur"] },
+      { name: "React Native", usedIn: ["mycloseshop"] },
+      { name: "Angular", usedIn: ["semeru"] },
+    ],
+  },
+  {
+    name: { fr: "Tests", en: "Testing" },
+    skills: [
+      { name: "JUnit, Mockito", usedIn: ["semeru", "axa", "interieur"] },
+      { name: "Gherkin", usedIn: ["axa"] },
+    ],
+  },
+  {
+    name: { fr: "DevOps", en: "DevOps" },
+    skills: [
+      { name: "Docker", usedIn: ["semeru", "axa", "interieur", "quantum-motors"] },
+      { name: "OpenShift", usedIn: ["axa"] },
+      { name: "Kubernetes", usedIn: ["mycloseshop", "quantum-motors"] },
+      { name: "GitLab CI", usedIn: ["interieur", "quantum-motors"] },
+      { name: "Ansible", usedIn: ["interieur", "quantum-motors"] },
+      { name: "Prometheus", usedIn: ["interieur", "quantum-motors"] },
+      { name: "Grafana, Loki", usedIn: ["interieur", "quantum-motors"] },
+      { name: "Terraform", usedIn: ["interieur"] },
+    ],
+  },
 ];
 
 export const otherSkills: Localized = {

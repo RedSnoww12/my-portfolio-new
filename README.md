@@ -24,7 +24,7 @@ To add a job:
 3. Add the new id to `usedIn` for each skill it used.
 4. Add its details to `cvEntries` so that it appears on the CV.
 
-The current-job panel, the durations and the skills timeline follow from those dates.
+The current-job panel, the durations and the years on the skills sign follow from those dates. They are counted when the site is built.
 
 The English version has its own address, `/en`.
 

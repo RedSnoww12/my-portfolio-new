@@ -22,7 +22,8 @@ const fr = {
     now: "Aujourd’hui",
     since: (start: string) => `depuis ${start}`,
     range: (start: string, end: string) => `de ${start} à ${end}`,
-    years: (count: number) => `${count}\u00a0${count > 1 ? "ans" : "an"}`,
+    years: (count: number) =>
+      count < 1 ? "<\u00a01\u00a0an" : `${count}\u00a0${count > 1 ? "ans" : "an"}`,
   },
   downloadCv: "Télécharger le CV",
   contactMe: "Me contacter",
@@ -57,10 +58,7 @@ const fr = {
   },
   skills: {
     title: "Compétences",
-    lead: "Ce que j’ai utilisé, où et quand.",
-    technology: "Technologie",
-    used: "Utilisation",
-    onTheJob: "En poste",
+    lead: "Mes années de pratique, en poste ou en projet.",
     others: "J’ai aussi travaillé avec",
   },
   education: { title: "Formation et langues" },
@@ -108,7 +106,8 @@ const en: typeof fr = {
     now: "Now",
     since: (start) => `since ${start}`,
     range: (start, end) => `${start} to ${end}`,
-    years: (count) => `${count}\u00a0${count === 1 ? "year" : "years"}`,
+    years: (count) =>
+      count < 1 ? "<\u00a01\u00a0year" : `${count}\u00a0${count === 1 ? "year" : "years"}`,
   },
   downloadCv: "Download my CV",
   contactMe: "Contact me",
@@ -143,10 +142,7 @@ const en: typeof fr = {
   },
   skills: {
     title: "Skills",
-    lead: "What I’ve used, where and when.",
-    technology: "Technology",
-    used: "Used",
-    onTheJob: "On the job",
+    lead: "My years of practice, on the job or on projects.",
     others: "I’ve also worked with",
   },
   education: { title: "Education and languages" },
