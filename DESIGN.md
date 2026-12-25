@@ -47,7 +47,7 @@ components:
 
 Everything comes from two facts in the CV: software that monitors the Paris ring road, and the booking service for driving tests. The road is the ring road, traced through its gates. The pink is the _papier rose_, the old French driving licence. The typeface is the open version of the one on road signs, sponsored by Red Hat, who also make OpenShift, Ansible and Keycloak.
 
-The page tells one story properly, how a server that was asked over and over now sends updates, and tells it twice: as traffic in the hero, as arithmetic in the current job. Everything around it stays quiet.
+The page tells one story properly, how a server that was asked over and over now sends updates, and tells it twice: as traffic in the hero, as a wall of question marks in the current job. Everything around it stays quiet.
 
 ## Colors
 
@@ -55,7 +55,7 @@ The page tells one story properly, how a server that was asked over and over now
 - **Accent fields** mark what matters most: the current job, the contact section, the mobile menu. Never more than one per screen.
 - **Brake-light red** (`--alert`) only means "stopped". It is never an error colour or a decoration.
 - **Blue and green** exist for the blue/green deployment diagram and nowhere else.
-- On an accent field, set `[--muted:var(--accent-muted)]` so `text-muted` keeps its contrast.
+- On an accent field, set `[--muted:var(--accent-muted)]` so `text-muted` keeps its contrast, and `[--background:var(--accent)]` if something inside is drawn in the colour behind it.
 - `paper` turns every token to ink on white. The CV uses it, and so does anything printed.
 
 ## Typography
@@ -81,12 +81,12 @@ Flat. No shadows, no blur, no gradients. Depth comes from colour fields.
 
 ## Shapes
 
-Panels use 1.75rem corners, controls are pills, vehicles and bars are barely rounded. Diagrams and sliders are roads: a thick stroke, with vehicles on it.
+Panels use 1.75rem corners, controls are pills, vehicles and bars are barely rounded. Diagrams are roads: a thick stroke, with vehicles on it. A slider is a thin line with a solid handle, so that it never looks like the result it changes.
 
 ## Components
 
 - **Ring road:** a real car-following simulation (`src/lib/traffic.ts`). Once in sight, it opens on "Before", a jam, then the switch moves to "After" once. What the switch says always matches what the road shows. It stops off screen, has a pause button, and shows a still frame when the visitor prefers reduced motion.
-- **Polling calculator:** visitors set the numbers and see the working. The numbers are labelled as examples before anything else, the result only speaks of the load on the server, and it says when polling would have been fine.
+- **Polling comparison:** one minute on two roads of the same size, the first full of "?", the second with a single "!". It has to make sense before anyone touches it, so the one slider comes last. The numbers are labelled as examples before anything else.
 - **Skills timeline:** computed from the dates in `resume.ts`. Thick bar for a job, thin line for a project, and the first rows are the legend. No self-assessed levels.
 - **Text links** are always underlined, and the underline thickens on hover.
 

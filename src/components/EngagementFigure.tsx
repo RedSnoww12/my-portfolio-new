@@ -1,5 +1,5 @@
 import type { Engagement } from "@/data/resume";
-import PollingCalculator from "@/components/PollingCalculator";
+import PollingComparison from "@/components/PollingComparison";
 import RingOutline from "@/components/RingOutline";
 
 interface EngagementFigureProps {
@@ -7,7 +7,7 @@ interface EngagementFigureProps {
 }
 
 export default function EngagementFigure({ name }: EngagementFigureProps) {
-  if (name === "polling") return <PollingCalculator />;
+  if (name === "polling") return <PollingComparison />;
 
   return (
     <div className="max-w-80">

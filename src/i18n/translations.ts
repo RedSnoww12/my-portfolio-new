@@ -36,19 +36,16 @@ const fr = {
     pause: "Mettre le trafic en pause",
     play: "Lancer le trafic",
   },
-  calculator: {
-    title: "Faites le calcul",
-    partners: "Logiciels partenaires",
-    interval: "Une question toutes les",
-    seconds: (count: string) => `${count}\u00a0s`,
-    changes: "Changements par heure",
-    requests: (count: string) => `${count} requêtes par heure`,
-    messages: (count: string) => `${count} messages publiés par heure`,
-    saving: (ratio: string) => `Le serveur est sollicité ${ratio}\u00a0fois moins souvent`,
-    noSaving: "Avec ces chiffres, le polling suffisait.",
-    example: "Valeurs d’exemple, pas celles de RdvPermis.",
-    method:
-      "Avant, le serveur répond à chaque question de chaque logiciel. Après, il publie une fois par changement, et RabbitMQ distribue aux logiciels abonnés.",
+  comparison: {
+    title: "Une minute, vue du serveur",
+    example: "Chiffres d’exemple, pas ceux de RdvPermis.",
+    questions: (count: number) => `${count} questions`,
+    polling: (partners: number) =>
+      `Toutes les 15\u00a0secondes, les ${partners}\u00a0logiciels demandent\u00a0: «\u00a0Du\u00a0nouveau\u00a0?\u00a0»`,
+    message: "1\u00a0message",
+    event: (partners: number) =>
+      `Quand quelque chose change, le serveur envoie un message\u00a0: «\u00a0Du\u00a0nouveau\u00a0!\u00a0» RabbitMQ prévient les ${partners}\u00a0logiciels.`,
+    partners: "Nombre de logiciels partenaires",
   },
   experience: { title: "Expérience" },
   projects: { title: "Projets" },
@@ -125,19 +122,16 @@ const en: typeof fr = {
     pause: "Pause the traffic",
     play: "Start the traffic",
   },
-  calculator: {
-    title: "Do the math",
-    partners: "Partner applications",
-    interval: "One question every",
-    seconds: (count) => `${count}\u00a0s`,
-    changes: "Changes per hour",
-    requests: (count) => `${count} requests per hour`,
-    messages: (count) => `${count} messages published per hour`,
-    saving: (ratio) => `The server is called on ${ratio}\u00a0times less often`,
-    noSaving: "With these numbers, polling was fine.",
-    example: "Example values, not RdvPermis figures.",
-    method:
-      "Before, the server answers every question from every application. After, it publishes once per change, and RabbitMQ passes it on to the applications that subscribed.",
+  comparison: {
+    title: "One minute, as the server sees it",
+    example: "Example figures, not RdvPermis’s own.",
+    questions: (count) => `${count} questions`,
+    polling: (partners) =>
+      `Every 15\u00a0seconds, all ${partners}\u00a0applications ask: “Anything\u00a0new?”`,
+    message: "1\u00a0message",
+    event: (partners) =>
+      `When something changes, the server sends one message: “Something\u00a0new!” RabbitMQ tells all ${partners}\u00a0applications.`,
+    partners: "Number of partner applications",
   },
   experience: { title: "Experience" },
   projects: { title: "Projects" },

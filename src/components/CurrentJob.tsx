@@ -19,7 +19,7 @@ export default function CurrentJob({ job }: CurrentJobProps) {
   return (
     <article
       id={job.id}
-      className="-mx-4 bg-accent px-4 py-12 text-accent-foreground [--muted:var(--accent-muted)] selection:bg-accent-foreground selection:text-accent sm:-mx-6 sm:px-6 lg:-mx-12 lg:px-12 lg:py-14 xl:rounded-[1.75rem]"
+      className="-mx-4 bg-accent px-4 py-12 text-accent-foreground [--background:var(--accent)] [--muted:var(--accent-muted)] selection:bg-accent-foreground selection:text-accent sm:-mx-6 sm:px-6 lg:-mx-12 lg:px-12 lg:py-14 xl:rounded-[1.75rem]"
     >
       <EngagementHeader
         engagement={job}
