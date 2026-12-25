@@ -9,7 +9,7 @@ Single-page app deployed on Vercel at `https://my-portfolio-new-zeta-six.vercel.
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict mode)
 - **Tailwind CSS v4** with CSS custom properties for theming
-- **Framer Motion** for the moving traffic in the hero
+- **Framer Motion** for the frame loop of the hero’s traffic and of the game
 - **Lucide React** for icons
 - **Vercel Analytics** for tracking
 
@@ -19,10 +19,12 @@ Single-page app deployed on Vercel at `https://my-portfolio-new-zeta-six.vercel.
 src/
 ├── app/           # Next.js App Router (layout, page, globals.css, SEO files)
 ├── components/    # All React components (one per file, PascalCase)
-├── data/          # Typed data objects (resume.ts, ringRoad.ts)
+├── data/          # Typed data objects (resume.ts, ringRoad.ts, and the game's: drivingTest.ts, paris.ts)
 ├── i18n/          # Custom i18n (LocaleProvider + translations)
 └── lib/           # Site address, metadata, dates, preferences, traffic simulation
+    └── drive/     # The game: rules (course.ts, drive.ts, result.ts), drawing (scene.ts and what it uses), sound
 public/            # CV files (PDF)
+scripts/           # check-road.mjs: proves that the game can be won
 ```
 
 ## Build & Dev Commands
@@ -32,6 +34,7 @@ npm run dev        # Start dev server (http://localhost:3000)
 npm run build      # Production build — run this to verify changes compile
 npm run start      # Run production server locally
 npm run lint       # Run ESLint (Next.js core-web-vitals + TypeScript rules)
+npm run check:road # Prove that the game can still be won, after a change to a road or to a job's technologies
 ```
 
 Always run `npm run build` before considering work done — it catches type errors and build issues that `dev` mode doesn't.
@@ -68,7 +71,7 @@ Always run `npm run build` before considering work done — it catches type erro
 
 ### Animations
 
-- The traffic in the hero is the only animation. Do not add entrance fades, scroll reveals, staggered lists or hover lifts
+- The traffic in the hero and the game are the only animations. Do not add entrance fades, scroll reveals, staggered lists or hover lifts
 - Hover, focus and selected states change instantly, with no transition
 - Anything that moves on its own has a pause button, stops off screen, and starts paused when the visitor prefers reduced motion
 - For reduced motion, use `usePrefersReducedMotion()` from `@/lib/reducedMotion`; Framer Motion's own hook can break hydration
@@ -89,16 +92,25 @@ Always run `npm run build` before considering work done — it catches type erro
 - Dynamic content (experiences, projects, education) is translated in `src/data/resume.ts`
 - Usage: `const { t, locale, toggleLocale } = useLocale()`
 - When adding new UI text, always add both `fr` and `en` translations
+- The home page and the game have one address per language, in `src/lib/site.ts`; other pages use `?lang=`
 
 ### Data
 
 - All portfolio content lives in `src/data/resume.ts` with TypeScript interfaces
 - Skills, experiences, projects, education, languages, and personal info are typed objects
 - When adding new content, follow the existing interface patterns and include both locale translations
+- The game takes names, dates and technologies from `resume.ts`; its stages, rules and roads are in `src/data/drivingTest.ts`
+
+### The Game
+
+- `src/lib/drive/drive.ts` holds the rules and knows nothing of the screen; `scene.ts` only draws. Keep it that way
+- Everything the player has to do must come from something in the CV, told in the `fact` of the stage
+- After changing a road or the `stack` of a job, run `npm run check:road`, then play it: every sign must be within reach without a crash
+- What the bar tells the player to do must stay true until the next line replaces it
 
 ## Testing Instructions
 
-- No test framework is configured. Verify changes with `npm run build` and `npm run lint`.
+- No test framework is configured. Verify changes with `npm run build` and `npm run lint`, and the game with `npm run check:road`.
 - Manually check both locales (FR/EN) and both themes (dark/light) when modifying UI.
 
 ## Security Considerations
@@ -109,7 +121,7 @@ Always run `npm run build` before considering work done — it catches type erro
 
 ## SEO & Metadata
 
-- Home page metadata, for both languages, is in `src/lib/homeMetadata.ts`; `src/app/layout.tsx` holds the base URL and the structured data
+- Metadata of the home page and of the game, for both languages, is in `src/lib/metadata.ts`; `src/app/layout.tsx` holds the base URL and the structured data
 - Page titles are rendered as `<title>` by the components, so that they follow the language switch
 - `robots.ts` and `sitemap.ts` generate SEO files automatically
 - The canonical base URL comes from `src/lib/site.ts`; the `NEXT_PUBLIC_SITE_URL` env var overrides it
